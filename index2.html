@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="parmxio-logo.png">
+<title>Ashish Rajput — PARMXIO | Web Developer & Digital Copywriter</title>
+
+<!-- Primary SEO -->
+<meta name="description" content="Ashish Rajput is a student web developer from Lucknow, India building real projects — Hirauli village website, FEA Broadcast, live streaming tools and more.">
+<meta name="keywords" content="Ashish Rajput, PARMXIO, web developer, Hirauli website, digital copywriting, student developer, Lucknow, Firebase developer, village website India">
+<meta name="author" content="Ashish Rajput">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#ff9e5e">
+<link rel="canonical" href="https://tsedio.42web.io/">
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn preview) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ashish Rajput — PARMXIO | Web Developer & Digital Copywriter">
+<meta property="og:description" content="Student web developer from Lucknow building real projects — Hirauli village website, FEA Broadcast platform, live streaming tools and more.">
+<meta property="og:url" content="https://tsedio.42web.io/">
+<meta property="og:site_name" content="PARMXIO">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://tsedio.42web.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashish Rajput — PARMXIO Portfolio">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ashish Rajput — PARMXIO | Web Developer">
+<meta name="twitter:description" content="Student web developer from Lucknow building real projects — Hirauli village website, FEA Broadcast and more.">
+<meta name="twitter:image" content="https://tsedio.42web.io/og-image.jpg">
+<meta name="twitter:creator" content="@ashishrajput">
+
+<!-- Geo targeting (India / Lucknow) -->
+<meta name="geo.region" content="IN-UP">
+<meta name="geo.placename" content="Lucknow, Uttar Pradesh, India">
+<meta name="geo.position" content="26.8467;80.9462">
+<meta name="ICBM" content="26.8467, 80.9462">
+
+<!-- JSON-LD Structured Data (Google Rich Results) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ashish Rajput",
+  "url": "https://tsedio.42web.io/",
+  "image": "https://tsedio.42web.io/og-image.jpg",
+  "jobTitle": "Web Developer & Digital Copywriter",
+  "description": "Student web developer from Lucknow, India building real-world projects with Firebase, HTML, and JavaScript.",
+  "email": "ashish7356836@gmail.com",
+  "telephone": "+917376529017",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://hirauli.site.je",
+    "https://fea.22web.org"
+  ],
+  "knowsAbout": ["Web Development", "Firebase", "HTML", "JavaScript", "Digital Copywriting"],
+  "brand": {
+    "@type": "Brand",
+    "name": "PARMXIO"
+  }
+}
+</script>
+
+<!-- WebSite schema for sitelinks searchbox -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "PARMXIO — Ashish Rajput",
+  "url": "https://tsedio.42web.io/",
+  "description": "Portfolio of Ashish Rajput — web developer and digital copywriter from Lucknow, India.",
+  "inLanguage": "en-IN"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111;
+  --bg3:#161616;
+  --accent:#ff9e5e;
+  --accent2:#7ceef1;
+  --text:#f0f0f0;
+  --muted:#666;
+  --border:#222;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .1s;top:0;left:0}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(255,158,94,.4);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .15s,width .2s,height .2s;top:0;left:0;transform:translate(-14px,-14px)}
+.cursor.active{transform:scale(2)}
+.cursor-ring.active{width:60px;height:60px;border-color:rgba(255,158,94,.7);transform:translate(-26px,-26px)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;display:flex;justify-content:space-between;align-items:center;transition:background .3s,backdrop-filter .3s}
+nav.scrolled{background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:inline-flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--accent);letter-spacing:-0.5px}
+.nav-logo .brand-icon{width:38px;height:38px;object-fit:cover;border-radius:50%;background:#000;display:block}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--muted);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none}
+.hamburger span{width:24px;height:1px;background:var(--text);transition:.3s}
+
+/* SECTIONS */
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;position:relative;overflow:hidden}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.from-left{transform:translateX(-40px)}
+.reveal.from-right{transform:translateX(40px)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── HERO ── */
+#hero{min-height:100vh;justify-content:center;align-items:flex-start;padding-left:10vw;padding-right:10vw}
+.hero-eyebrow{font-size:.72rem;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(4rem,10vw,9rem);font-weight:700;line-height:.95;letter-spacing:-3px;color:var(--text)}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-tagline{margin-top:32px;font-size:clamp(1rem,2vw,1.25rem);color:var(--muted);font-weight:300;max-width:480px;line-height:1.7}
+.hero-cta{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;background:var(--accent);color:#0a0a0a;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,158,94,.3)}
+.btn-outline{padding:14px 32px;border:1px solid var(--border);color:var(--muted);font-size:.8rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-scroll{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.7rem;letter-spacing:3px;text-transform:uppercase}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* FLOATING SHAPES */
+.shape{position:absolute;pointer-events:none;opacity:.06}
+.shape-1{width:500px;height:500px;border:1px solid var(--accent);border-radius:50%;top:-100px;right:-100px;animation:float1 12s ease-in-out infinite}
+.shape-2{width:300px;height:300px;border:1px solid var(--accent2);top:50%;left:-80px;animation:float2 9s ease-in-out infinite}
+.shape-3{width:200px;height:200px;background:var(--accent);filter:blur(80px);bottom:10%;right:15%;animation:float3 15s ease-in-out infinite;opacity:.08}
+@keyframes float1{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(20px,30px) rotate(10deg)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes float3{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* ── LINKS ── */
+#links{background:var(--bg2)}
+.section-label{font-size:.7rem;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.links-big{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:700;letter-spacing:-2px;line-height:1;margin-bottom:48px}
+.links-big span{color:var(--muted);font-style:italic;font-weight:400}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:900px}
+.link-card{background:var(--bg2);padding:32px;text-decoration:none;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:background .3s}
+.link-card::before{content:'';position:absolute;inset:0;background:var(--accent);opacity:0;transition:opacity .3s}
+.link-card:hover{background:var(--bg3)}
+.link-card:hover .link-num{color:var(--accent)}
+.link-card:hover .link-arrow{transform:translate(4px,-4px)}
+.link-num{font-size:.7rem;letter-spacing:3px;color:var(--muted);font-weight:500}
+.link-title{font-size:1.4rem;font-weight:700;color:var(--text);transition:color .3s}
+.link-url{font-size:.75rem;color:var(--muted);letter-spacing:1px}
+.link-arrow{font-size:1.2rem;color:var(--accent);transition:transform .3s;margin-top:auto;align-self:flex-end}
+
+/* ── ABOUT ── */
+#about{flex-direction:row;gap:80px;flex-wrap:wrap;align-items:center}
+.about-left{flex:0 0 340px}
+.about-frame{position:relative;width:320px;height:400px}
+.about-frame-border{position:absolute;inset:0;border:1px solid var(--border);border-radius:4px}
+.about-frame-accent{position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid var(--accent);border-radius:4px;opacity:.4}
+.about-frame-inner{position:absolute;inset:0;background:var(--bg3);border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-initials{font-family:'Playfair Display',serif;font-size:7rem;font-style:italic;color:var(--accent);opacity:.4;user-select:none}
+.about-tag{position:absolute;bottom:-1px;left:0;right:0;background:rgba(10,10,10,.9);padding:16px 20px;border-top:1px solid var(--border);border-radius:0 0 4px 4px}
+.about-tag span{display:block;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+.about-tag strong{font-size:1rem;font-weight:500;color:var(--text)}
+.about-right{flex:1;min-width:280px}
+.about-heading{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-style:italic;color:var(--text);margin-bottom:24px;line-height:1.1}
+.about-body{font-size:1.05rem;line-height:1.9;color:#bbb;margin-bottom:32px}
+.about-stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;gap:4px}
+.stat-num{font-size:2rem;font-weight:700;color:var(--accent)}
+.stat-label{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg2);gap:48px}
+.projects-intro{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;max-width:1000px;width:100%}
+.projects-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;letter-spacing:-2px}
+.projects-title em{color:var(--accent);font-style:italic}
+.projects-desc{font-size:.9rem;color:var(--muted);max-width:280px;line-height:1.7}
+.projects-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;width:100%;max-width:1000px}
+.project-card{background:var(--bg2);padding:40px;display:flex;flex-direction:column;gap:16px;min-height:260px;position:relative;overflow:hidden;transition:background .3s}
+.project-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .4s cubic-bezier(.16,1,.3,1)}
+.project-card:hover{background:var(--bg3)}
+.project-card:hover::after{width:100%}
+.project-card:hover .proj-arrow{transform:translate(4px,-4px);color:var(--accent)}
+.proj-num{font-size:.65rem;letter-spacing:4px;color:var(--accent);font-weight:600}
+.proj-name{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--text);letter-spacing:-0.5px}
+.proj-desc{font-size:.85rem;color:var(--muted);line-height:1.7;flex:1}
+.proj-link{display:flex;align-items:center;gap:8px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.proj-link:hover{color:var(--accent)}
+.proj-arrow{transition:transform .3s,color .3s;color:var(--muted)}
+
+/* ── PATTERNS ── */
+#patterns{background:var(--bg)}
+.patterns-wrap{max-width:800px}
+.patterns-big{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);font-style:italic;color:var(--text);margin-bottom:48px;line-height:1}
+.patterns-list{display:flex;flex-direction:column;gap:0}
+.pattern-item{padding:24px 0;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:24px;overflow:hidden}
+.pattern-item:first-child{border-top:1px solid var(--border)}
+.pattern-idx{font-size:.65rem;letter-spacing:3px;color:var(--accent);width:28px;flex-shrink:0}
+.pattern-text{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--muted);font-weight:300;line-height:1.4;transition:color .3s;flex:1}
+.pattern-item:hover .pattern-text{color:var(--text)}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2)}
+.exp-header{margin-bottom:56px}
+.exp-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;letter-spacing:-1.5px}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:900px}
+.exp-card{background:var(--bg2);padding:32px;transition:background .3s}
+.exp-card:hover{background:var(--bg3)}
+.exp-year{font-size:.7rem;letter-spacing:3px;color:var(--accent);margin-bottom:12px;font-weight:600}
+.exp-role{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.exp-org{font-size:.85rem;color:var(--muted)}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg);flex-direction:row;flex-wrap:wrap;gap:80px;align-items:center}
+.contact-left{flex:1;min-width:280px}
+.contact-headline{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:700;letter-spacing:-3px;line-height:.95;margin-bottom:32px}
+.contact-headline em{font-style:italic;color:var(--accent)}
+.contact-sub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:400px;margin-bottom:40px}
+.contact-right{flex:0 0 380px;min-width:280px}
+.contact-info{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ci-row{background:var(--bg3);padding:24px 28px;display:flex;gap:16px;align-items:flex-start;transition:background .3s}
+.ci-row:hover{background:var(--bg2)}
+.ci-icon{width:36px;height:36px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
+.ci-content{display:flex;flex-direction:column;gap:4px}
+.ci-label{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600}
+.ci-value{font-size:.9rem;color:var(--text)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Playfair Display',serif;font-style:italic;color:var(--accent);font-size:1.3rem}
+.footer-copy{font-size:.72rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  nav{padding:20px 24px}
+  .nav-links{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:40px;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1.2rem}
+  .hamburger{display:flex;z-index:100}
+  section{padding:100px 24px 60px}
+  #about{flex-direction:column}
+  .about-left{flex:unset}
+  #contact{flex-direction:column}
+  .contact-right{flex:unset;width:100%}
+  footer{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><img class="brand-icon" src="parmxio-logo.png" alt="">PARMXIO</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">Home</a>
+    <a href="#links">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="admin.html">Admin</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+
+  <div class="hero-eyebrow reveal">Digital Copywriting &amp; Web Development</div>
+  <h1 class="hero-name reveal" style="transition-delay:.1s">
+    <em>Connecting</em><br>worlds<br>through words.
+  </h1>
+  <p class="hero-tagline reveal" style="transition-delay:.2s">
+    Hi, I'm <strong style="color:var(--text)">Ashish Rajput</strong> — a class 10th student from Lucknow, building real projects and learning logic one line at a time.
+  </p>
+  <div class="hero-cta reveal" style="transition-delay:.3s">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- LINKS / PROJECTS OVERVIEW -->
+<section id="links">
+  <div class="section-label reveal">Our Work</div>
+  <h2 class="links-big reveal" style="transition-delay:.1s">
+    links <span>&amp; resources</span>
+  </h2>
+  <div class="links-grid reveal" style="transition-delay:.2s">
+    <a href="https://hirauli.site.je" target="_blank" class="link-card">
+      <div class="link-num">01</div>
+      <div class="link-title">Hirauli Website</div>
+      <div class="link-url">hirauli.site.je</div>
+      <div class="link-arrow">↗</div>
+    </a>
+    <a href="https://cam.66ghz.com" target="_blank" class="link-card">
+      <div class="link-num">02</div>
+      <div class="link-title">Stream</div>
+      <div class="link-url">cam.66ghz.com</div>
+      <div class="link-arrow">↗</div>
+    </a>
+    <a href="https://fea.22web.org" target="_blank" class="link-card">
+      <div class="link-num">03</div>
+      <div class="link-title">FEA Broadcast</div>
+      <div class="link-url">fea.22web.org</div>
+      <div class="link-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal from-left">
+    <div class="about-frame">
+      <div class="about-frame-border"></div>
+      <div class="about-frame-accent"></div>
+      <div class="about-frame-inner">
+        <div class="about-initials">AR</div>
+      </div>
+      <div class="about-tag">
+        <span>Student &amp; Builder</span>
+        <strong>Ashish Rajput</strong>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="about-heading reveal" style="transition-delay:.1s">Learner.<br>Builder.<br><em>Creator.</em></h2>
+    <p class="about-body reveal" style="transition-delay:.2s">
+      I am Ashish Rajput, a student of class 10th, learning logic and web development. Recently, I made some projects like our village website — proving that age is no barrier to building something real.
+    </p>
+    <div class="about-stats reveal" style="transition-delay:.3s">
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Current Year</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10th</div>
+        <div class="stat-label">Class</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS DETAIL -->
+<section id="projects">
+  <div class="projects-intro">
+    <h2 class="projects-title reveal"><em>Selected</em><br>Projects</h2>
+    <p class="projects-desc reveal" style="transition-delay:.1s">Real-world projects built with Firebase, HTML, JavaScript and more.</p>
+  </div>
+  <div class="projects-cards reveal" style="transition-delay:.2s">
+    <div class="project-card">
+      <div class="proj-num">01 / Hirauli</div>
+      <div class="proj-name">Hirauli Site</div>
+      <div class="proj-desc">Our village website — a digital identity for Hirauli village with gallery, AI assistant, and community features.</div>
+      <a href="http://hirauli.site.je" target="_blank" class="proj-link">
+        Visit Site <span class="proj-arrow">↗</span>
+      </a>
+    </div>
+    <div class="project-card">
+      <div class="proj-num">02 / Stream</div>
+      <div class="proj-name">Cam Stream</div>
+      <div class="proj-desc">A WebRTC-based live streaming and camera monitoring system built for real-time viewing.</div>
+      <a href="https://cam.66ghz.com" target="_blank" class="proj-link">
+        Visit Site <span class="proj-arrow">↗</span>
+      </a>
+    </div>
+    <div class="project-card">
+      <div class="proj-num">03 / FEA</div>
+      <div class="proj-name">FEA Broadcast</div>
+      <div class="proj-desc">A Firebase-powered real-time broadcast platform for Freedom Employability Academy with live messaging and polls.</div>
+      <a href="https://fea.22web.org" target="_blank" class="proj-link">
+        Visit Site <span class="proj-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PATTERNS / PHILOSOPHY -->
+<section id="patterns">
+  <div class="patterns-wrap">
+    <div class="section-label reveal">Philosophy</div>
+    <h2 class="patterns-big reveal" style="transition-delay:.1s">Patterns.</h2>
+    <div class="patterns-list">
+      <div class="pattern-item reveal" style="transition-delay:.1s">
+        <div class="pattern-idx">01</div>
+        <div class="pattern-text">Join our team and grow more in life.</div>
+      </div>
+      <div class="pattern-item reveal" style="transition-delay:.2s">
+        <div class="pattern-idx">02</div>
+        <div class="pattern-text">Create new things with us.</div>
+      </div>
+      <div class="pattern-item reveal" style="transition-delay:.3s">
+        <div class="pattern-idx">03</div>
+        <div class="pattern-text">Don't stay alone — join at least one team.</div>
+      </div>
+      <div class="pattern-item reveal" style="transition-delay:.4s">
+        <div class="pattern-idx">04</div>
+        <div class="pattern-text">Grow yourself with teamwork.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-header">
+    <div class="section-label reveal">Journey</div>
+    <h2 class="exp-title reveal" style="transition-delay:.1s">Experience</h2>
+  </div>
+  <div class="exp-grid reveal" style="transition-delay:.2s">
+    <div class="exp-card">
+      <div class="exp-year">2024 – Present</div>
+      <div class="exp-role">Web Developer</div>
+      <div class="exp-org">PARMXIO / Hirauli Projects</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-year">2024</div>
+      <div class="exp-role">Village Website Builder</div>
+      <div class="exp-org">Hirauli, Varanasi</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-year">2024</div>
+      <div class="exp-role">Firebase Developer</div>
+      <div class="exp-org">FEA Broadcast Platform</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-year">Ongoing</div>
+      <div class="exp-role">Student</div>
+      <div class="exp-org">Class 10th, Lucknow UP</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">Get in Touch</div>
+    <h2 class="contact-headline reveal" style="transition-delay:.1s">
+      Stay<br><em>here.</em>
+    </h2>
+    <p class="contact-sub reveal" style="transition-delay:.2s">
+      Have a project in mind? Want to collaborate? Reach out — I'd love to hear from you.
+    </p>
+    <a href="mailto:ashish7356836@gmail.com" class="btn-primary reveal" style="transition-delay:.3s;display:inline-block">Send Email ↗</a>
+  </div>
+  <div class="contact-right reveal from-right" style="transition-delay:.2s">
+    <div class="contact-info">
+      <div class="ci-row">
+        <div class="ci-icon">📍</div>
+        <div class="ci-content">
+          <div class="ci-label">Address</div>
+          <div class="ci-value">Lucknow, Uttar Pradesh, India</div>
+        </div>
+      </div>
+      <div class="ci-row">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-content">
+          <div class="ci-label">Email</div>
+          <div class="ci-value">ashish7356836@gmail.com</div>
+        </div>
+      </div>
+      <div class="ci-row">
+        <div class="ci-icon">📞</div>
+        <div class="ci-content">
+          <div class="ci-label">Phone</div>
+          <div class="ci-value">+91 7376529017</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">PARMXIO — 2026</div>
+  <div class="footer-copy">Ashish Rajput · Digital Copywriting</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx-18)*.15;ry+=(my-ry-18)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.link-card,.project-card,.exp-card,.pattern-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('active');ring.classList.add('active')});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('active');ring.classList.remove('active')});
+});
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+reveals.forEach(el=>observer.observe(el));
+
+function toggleNav(){
+  const nl=document.getElementById('navLinks');
+  nl.classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+const sections=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)cur=s.id});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--accent)':'';});
+},{passive:true});
+</script>
+
+<script>
+(function () {
+  // ---- shared helpers ----
+  const E = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const isArr = Array.isArray;
+  const isObj = v => !!v && typeof v === 'object' && !isArr(v);
+  const $q = s => document.querySelector(s);
+  const safe = (name, fn) => { try { fn(); } catch (err) { console.warn('[PARMXIO] could not render "' + name + '"', err); } };
+  const url = u => {
+    u = String(u == null ? '' : u).trim();
+    if (!u) return '#';
+    if (/^https?:\/\//i.test(u)) return u;
+    return /^[a-z][a-z0-9+.-]*:/i.test(u) ? '#' : 'https://' + u.replace(/^\/+/, '');
+  };
+
+  const watch = el => { if (el && typeof observer !== 'undefined') observer.observe(el); };
+  const rebrand = v => {
+    if (typeof v === 'string') return v.replace(/\bTsedio\b(?!\.\w)/gi, 'PARMXIO');
+    if (Array.isArray(v)) return v.map(rebrand);
+    if (isObj(v)) return Object.fromEntries(Object.entries(v).map(([k, value]) => [k, rebrand(value)]));
+    return v;
+  };
+
+  window.tsedioApply = function (C) {
+    safe('hero', () => {
+      const h = C.tsedio_hero2; if (!isObj(h)) return;
+      if (h.eyebrow) { const el = $q('.hero-eyebrow'); if (el) el.innerHTML = h.eyebrow; }   // HTML allowed (admin only)
+      if (h.nameHtml) { const el = $q('.hero-name'); if (el) el.innerHTML = h.nameHtml; }
+      if (h.tagline) { const el = $q('.hero-tagline'); if (el) el.innerHTML = h.tagline; }
+    });
+
+    safe('links', () => {
+      if (!isArr(C.tsedio_links)) return;
+      const el = $q('.links-grid'); if (!el) return;
+      el.innerHTML = C.tsedio_links.map(l => `<a href="${E(url(l.url))}" target="_blank" rel="noopener" class="link-card">
+      <div class="link-num">${E(l.num)}</div>
+      <div class="link-title">${E(l.title)}</div>
+      <div class="link-url">${E(String(l.url || '').replace(/^https?:\/\//i, ''))}</div>
+      <div class="link-arrow">↗</div>
+    </a>`).join('');
+      watch(el);
+    });
+
+    safe('projects', () => {
+      if (!isArr(C.tsedio_projects)) return;
+      const el = $q('.projects-cards'); if (!el) return;
+      el.innerHTML = C.tsedio_projects.map(p => `<div class="project-card">
+      <div class="proj-num">${E(p.num)}</div>
+      <div class="proj-name">${E(p.name)}</div>
+      <div class="proj-desc">${E(p.desc)}</div>
+      <a href="${E(url(p.url))}" target="_blank" rel="noopener" class="proj-link">
+        Visit Site <span class="proj-arrow">↗</span>
+      </a>
+    </div>`).join('');
+      watch(el);
+    });
+
+    safe('about', () => {
+      const a = C.tsedio_about; if (!isObj(a)) return;
+      if (a.heading) { const el = $q('.about-heading'); if (el) el.innerHTML = a.heading; }   // HTML allowed (admin only)
+      if (a.body) { const el = $q('.about-body'); if (el) el.innerHTML = a.body; }
+      if (isArr(a.stats)) {
+        const el = $q('.about-stats');
+        if (el) {
+          el.innerHTML = a.stats.map(s => `<div class="stat-item"><div class="stat-num">${E(s.num)}</div><div class="stat-label">${E(s.label)}</div></div>`).join('');
+          watch(el);
+        }
+      }
+    });
+
+    safe('patterns', () => {
+      if (!isArr(C.tsedio_patterns)) return;
+      const el = $q('.patterns-list'); if (!el) return;
+      el.innerHTML = C.tsedio_patterns.map((p, i) =>
+        `<div class="pattern-item reveal" style="transition-delay:${Math.min(i + 1, 8) / 10}s"><div class="pattern-idx">${String(i + 1).padStart(2, '0')}</div><div class="pattern-text">${E(p)}</div></div>`).join('');
+      el.querySelectorAll('.pattern-item').forEach(watch);
+    });
+
+    safe('experience', () => {
+      if (!isArr(C.tsedio_experience)) return;
+      const el = $q('.exp-grid'); if (!el) return;
+      el.innerHTML = C.tsedio_experience.map(e =>
+        `<div class="exp-card"><div class="exp-year">${E(e.year)}</div><div class="exp-role">${E(e.role)}</div><div class="exp-org">${E(e.org)}</div></div>`).join('');
+      watch(el);
+    });
+
+    safe('contact', () => {
+      const c = C.tsedio_contact; if (!isObj(c)) return;
+      const rows = document.querySelectorAll('.ci-row .ci-value');
+      if (rows.length >= 3) {
+        if (c.address) rows[0].textContent = c.address;
+        if (c.email) rows[1].textContent = c.email;
+        if (c.phone) rows[2].textContent = c.phone;
+      }
+      if (c.email) { const btn = $q('.btn-primary[href^="mailto"]'); if (btn) btn.href = 'mailto:' + c.email; }
+    });
+
+    safe('settings', () => {
+      const s = C.tsedio_settings; if (!isObj(s)) return;
+      if (s.siteName) { const el = $q('.nav-logo'); if (el) el.innerHTML = `<img class="brand-icon" src="parmxio-logo.png" alt=">${E(rebrand(s.siteName))}`; }
+      if (s.footerText) { const el = $q('.footer-logo'); if (el) el.textContent = rebrand(s.footerText); }
+    });
+  };
+})();
+</script>
+
+<!-- Firebase config + content loader. If Firebase is not configured or unreachable, the built-in HTML above simply stays. -->
+<script src="firebase-config.js"></script>
+<script type="module">
+(async () => {
+  const cfg = window.TSEDIO_FIREBASE_CONFIG;
+  const bad = v => !v || /PASTE_|YOUR_/i.test(String(v));
+  if (!cfg || bad(cfg.apiKey) || bad(cfg.projectId)) { console.info('[PARMXIO] firebase-config.js not filled in yet — showing built-in content.'); return; }
+  try {
+    const base = 'https://www.gstatic.com/firebasejs/11.10.0/';
+    const { initializeApp } = await import(base + 'firebase-app.js');
+    const { initializeFirestore, collection, query, where, documentId, getDocs, doc, getDoc } = await import(base + 'firebase-firestore.js');
+    const db = initializeFirestore(initializeApp(cfg), { experimentalAutoDetectLongPolling: true });
+
+    const KEYS = ['tsedio_hero2', 'tsedio_links', 'tsedio_projects', 'tsedio_about', 'tsedio_patterns', 'tsedio_experience', 'tsedio_contact', 'tsedio_settings'];
+    const snap = await getDocs(query(collection(db, 'siteContent'), where(documentId(), 'in', KEYS)));
+    const C = {};
+    snap.forEach(d => { const x = d.data(); if (x && 'value' in x) C[d.id] = x.value; });
+    window.tsedioApply(rebrand(C));
+
+  } catch (e) {
+    console.warn('[PARMXIO] Could not load content from Firebase — built-in content is shown.', e);
+  }
+})();
+</script>
+</body>
+</html>

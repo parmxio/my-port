@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="parmxio-logo.png">
+    <title>PARMXIO Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface-hover: #1f1f1f;
+            --accent: #ff9e5e;
+            --accent-hover: #e58d54;
+            --accent-secondary: #00AEC7;
+            --accent-secondary-alt: #7ceef1;
+            --text: #f0f0f0;
+            --text-muted: #888888;
+            --border: #222222;
+            --error: #ef4444;
+            --success: #10b981;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.5rem; font-family: var(--font-serif); }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        input, textarea, button, select {
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        input[type="text"], input[type="password"], input[type="email"], textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(255, 158, 94, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-secondary:hover { background: var(--surface); }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
+        .btn-icon {
+            padding: 0.5rem;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon:hover { background: var(--border); }
+
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .login-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .login-card h1 {
+            font-family: var(--font-serif);
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-style: italic;
+        }
+        .login-card input { margin-bottom: 1.5rem; }
+        .login-card button { width: 100%; font-size: 1.1rem; }
+
+        /* App Layout */
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+            display: none;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sidebar-logo {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .nav-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .nav-item.active {
+            color: var(--accent);
+            background: rgba(255, 158, 94, 0.05);
+            font-weight: 500;
+        }
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+        }
+        .nav-icon { margin-right: 0.75rem; font-size: 1.2rem; }
+        .unsaved-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+            margin-left: auto;
+            display: none;
+        }
+        .nav-item.unsaved .unsaved-dot { display: block; }
+
+        /* Main Content */
+        #main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        #topbar {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            background: var(--bg);
+        }
+        .topbar-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        #mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        #content-area {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .section-panel {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease;
+        }
+        .section-panel.active { display: block; }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Dynamic Lists */
+        .dynamic-list-container {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.02);
+        }
+        .dynamic-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            position: relative;
+        }
+        .dynamic-item .form-group {
+            margin-bottom: 0;
+            flex: 1;
+        }
+        .remove-item-btn {
+            background: transparent;
+            color: var(--error);
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .remove-item-btn:hover { opacity: 1; }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .stat-card h3 { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .stat-card .value { font-size: 2.5rem; font-family: var(--font-serif); color: var(--accent); }
+
+        /* Image Preview */
+        .img-preview {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            background: var(--surface);
+        }
+
+        /* Toast */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: 500;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--error); }
+
+        /* Modal */
+        #modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+        #modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+        #modal-overlay.active .modal-card { transform: scale(1); }
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;
+                left: -260px;
+                top: 0;
+                bottom: 0;
+            }
+            #sidebar.open { transform: translateX(260px); }
+            #mobile-menu-btn { display: block; }
+            #topbar { padding: 0 1rem; }
+            #content-area { padding: 1rem; }
+            .topbar-actions span { display: none; }
+        }
+
+        /* ---- Firebase edition additions ---- */
+        .login-msg { margin-top: 1rem; font-size: 0.9rem; line-height: 1.5; }
+        .login-msg.error { color: var(--error); }
+        .login-msg.info { color: var(--text-muted); }
+        .login-msg.success { color: var(--success); }
+        .login-links { margin-top: 1.25rem; font-size: 0.85rem; }
+        .login-links a { color: var(--accent-secondary); text-decoration: none; }
+        .login-links a:hover { text-decoration: underline; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .user-email { color: var(--text-muted); font-size: 0.85rem; margin-right: 1rem; }
+        @media (max-width: 768px) { .user-email { display: none; } }
+        #load-error { display: none; align-items: center; justify-content: space-between; gap: 1rem; background: rgba(239,68,68,0.08); border: 1px solid var(--error); color: var(--error); padding: 0.9rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; }
+        #loading-note { display: none; color: var(--text-muted); margin-bottom: 1.5rem; }
+        .hint { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.4rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h1>PARMXIO Admin</h1>
+            <input type="email" id="login-email" placeholder="Admin email" autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('login-pass').focus()">
+            <input type="password" id="login-pass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
+            <button class="btn-primary" id="login-btn" onclick="doLogin()" disabled>Connecting…</button>
+            <p id="login-msg" class="login-msg" style="display:none;"></p>
+            <p class="login-links"><a href="#" onclick="forgotPassword(); return false;">Forgot password?</a></p>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app-container">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">PARMXIO.</div>
+                <button id="mobile-close-btn" class="btn-icon" style="display:none;" onclick="toggleSidebar()">✕</button>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <!-- Nav items generated by JS -->
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div id="main-wrapper">
+            <header id="topbar">
+                <button id="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <div style="flex:1"></div>
+                <span id="user-email" class="user-email"></span>
+                <div class="topbar-actions">
+                    <input type="file" id="import-file" style="display:none" accept=".json" onchange="handleImport(event)">
+                    <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📥 <span>Import JSON</span></button>
+                    <button class="btn-secondary" onclick="exportData()">📤 <span>Export JSON</span></button>
+                    <button class="btn-danger" onclick="logout()">Logout</button>
+                </div>
+            </header>
+
+            <main id="content-area">
+                <div id="loading-note">Loading from Firebase…</div>
+                <div id="load-error"><span id="load-error-text"></span><button class="btn-secondary" onclick="loadRemoteData()">Retry</button></div>
+                
+                <!-- Sections dynamically toggled here -->
+                <div id="sections-container">
+                    
+                    <!-- Dashboard -->
+                    <section id="sec-dashboard" class="section-panel active">
+                        <div class="section-header">
+                            <h2>Dashboard</h2>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Welcome to the PARMXIO admin panel. Content is stored in Firebase. A section that has never been saved keeps showing the content built into the website's HTML.</p>
+                        
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <h3>Roadmap Items</h3>
+                                <div class="value" id="stat-roadmap">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Links & Projects</h3>
+                                <div class="value" id="stat-links">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Core Values</h3>
+                                <div class="value" id="stat-values">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Experience Entries</h3>
+                                <div class="value" id="stat-experience">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Sections saved in Firebase</h3>
+                                <div class="value" id="stat-saved">0</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Hero Section -->
+                    <section id="sec-hero" class="section-panel">
+                        <div class="section-header">
+                            <h2>Hero · Company page</h2>
+                            <button class="btn-primary" onclick="saveSection('hero')">Save Changes</button>
+                        </div>
+                        <form id="form-hero" oninput="markUnsaved('hero')">
+                            <div class="form-group">
+                                <label>Kicker Text</label>
+                                <input type="text" name="kicker">
+                            </div>
+                            <div class="form-group">
+                                <label>Title (HTML allowed, e.g. &lt;span class="pop"&gt;text&lt;/span&gt;)</label>
+                                <textarea name="title"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Subtitle</label>
+                                <textarea name="subtitle"></textarea>
+                            </div>
+                            
+                            <h3>Meta Items</h3>
+                            <div class="dynamic-list-container">
+                                <div id="hero-meta-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addHeroMeta()">+ Add Meta Item</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Hero (Portfolio page / index2.html) -->
+                    <section id="sec-hero2" class="section-panel">
+                        <div class="section-header">
+                            <h2>Hero · Portfolio page</h2>
+                            <button class="btn-primary" onclick="saveSection('hero2')">Save Changes</button>
+                        </div>
+                        <form id="form-hero2" oninput="markUnsaved('hero2')">
+                            <div class="form-group">
+                                <label>Eyebrow (HTML allowed)</label>
+                                <input type="text" name="eyebrow">
+                            </div>
+                            <div class="form-group">
+                                <label>Big Name / Headline (HTML allowed, e.g. &lt;em&gt;Connecting&lt;/em&gt;&lt;br&gt;worlds)</label>
+                                <textarea name="nameHtml"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Tagline (HTML allowed)</label>
+                                <textarea name="tagline"></textarea>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Ideas & Roadmap -->
+                    <section id="sec-roadmap" class="section-panel">
+                        <div class="section-header">
+                            <h2>Ideas & Roadmap</h2>
+                            <button class="btn-primary" onclick="saveSection('roadmap')">Save Changes</button>
+                        </div>
+                        <form id="form-roadmap" oninput="markUnsaved('roadmap')">
+                            <div class="dynamic-list-container">
+                                <div id="roadmap-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addRoadmapItem()">+ Add Roadmap Item</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Links & Projects -->
+                    <section id="sec-links-projects" class="section-panel">
+                        <div class="section-header">
+                            <h2>Links & Projects</h2>
+                            <button class="btn-primary" onclick="saveSection('links-projects')">Save Changes</button>
+                        </div>
+                        <form id="form-links-projects" oninput="markUnsaved('links-projects')">
+                            <h3>Simple Links</h3>
+                            <div class="dynamic-list-container">
+                                <div id="links-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addLinkItem()">+ Add Link</button>
+                            </div>
+
+                            <h3 style="margin-top: 2rem;">Projects</h3>
+                            <div class="dynamic-list-container">
+                                <div id="projects-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addProjectItem()">+ Add Project</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Photos & Banner -->
+                    <section id="sec-banner" class="section-panel">
+                        <div class="section-header">
+                            <h2>Photos & Banner</h2>
+                            <button class="btn-primary" onclick="saveSection('banner')">Save Changes</button>
+                        </div>
+                        <form id="form-banner" oninput="markUnsaved('banner')">
+                            <p style="color:var(--text-muted); margin-bottom:1rem;">Images are automatically shrunk to fit Firebase (about 800 KB). Big photos are resized to max 1600 px and saved as JPEG; small images are kept untouched.</p>
+                            
+                            <div class="form-group" style="display:flex; align-items:center; gap:1rem;">
+                                <label style="margin:0; font-size:1rem;">Enable Banner on Site</label>
+                                <input type="checkbox" name="enabled" style="width:20px; height:20px;">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Banner Image</label>
+                                <img id="banner-preview" class="img-preview" src="" alt="No Image Selected">
+                                <div style="display:flex; gap:1rem;">
+                                    <input type="file" id="banner-upload" accept="image/*" style="display:none;" onchange="handleBannerUpload(event)">
+                                    <button type="button" class="btn-secondary" onclick="document.getElementById('banner-upload').click()">Upload Image</button>
+                                    <button type="button" class="btn-danger" onclick="clearBanner()">Clear Image</button>
+                                </div>
+                                <input type="hidden" name="imageData" id="banner-imagedata">
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- About -->
+                    <section id="sec-about" class="section-panel">
+                        <div class="section-header">
+                            <h2>About Section</h2>
+                            <button class="btn-primary" onclick="saveSection('about')">Save Changes</button>
+                        </div>
+                        <form id="form-about" oninput="markUnsaved('about')">
+                            <div class="form-group">
+                                <label>Heading (HTML allowed)</label>
+                                <textarea name="heading"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Body Text (HTML allowed)</label>
+                                <textarea name="body"></textarea>
+                            </div>
+                            
+                            <h3>Stats</h3>
+                            <div class="dynamic-list-container">
+                                <div id="about-stats-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addAboutStat()">+ Add Stat</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Mission & Vision -->
+                    <section id="sec-mission-vision" class="section-panel">
+                        <div class="section-header">
+                            <h2>Mission & Vision</h2>
+                            <button class="btn-primary" onclick="saveSection('mission-vision')">Save Changes</button>
+                        </div>
+                        <form id="form-mission-vision" oninput="markUnsaved('mission-vision')">
+                            <h3>Mission Points</h3>
+                            <div class="dynamic-list-container">
+                                <div id="mission-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addMissionPoint()">+ Add Mission Point</button>
+                            </div>
+
+                            <h3 style="margin-top: 2rem;">Vision Section</h3>
+                            <div class="form-group">
+                                <label>Vision Title</label>
+                                <input type="text" name="visionTitle">
+                            </div>
+                            <div class="dynamic-list-container">
+                                <label>Vision Paragraphs</label>
+                                <div id="vision-paragraphs-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addVisionParagraph()">+ Add Paragraph</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Core Values -->
+                    <section id="sec-values" class="section-panel">
+                        <div class="section-header">
+                            <h2>Core Values</h2>
+                            <button class="btn-primary" onclick="saveSection('values')">Save Changes</button>
+                        </div>
+                        <form id="form-values" oninput="markUnsaved('values')">
+                            <div class="dynamic-list-container">
+                                <div id="values-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addValueItem()">+ Add Value</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Patterns / Philosophy -->
+                    <section id="sec-patterns" class="section-panel">
+                        <div class="section-header">
+                            <h2>Patterns / Philosophy</h2>
+                            <button class="btn-primary" onclick="saveSection('patterns')">Save Changes</button>
+                        </div>
+                        <form id="form-patterns" oninput="markUnsaved('patterns')">
+                            <div class="dynamic-list-container">
+                                <div id="patterns-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addPatternItem()">+ Add Pattern</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Experience -->
+                    <section id="sec-experience" class="section-panel">
+                        <div class="section-header">
+                            <h2>Experience</h2>
+                            <button class="btn-primary" onclick="saveSection('experience')">Save Changes</button>
+                        </div>
+                        <form id="form-experience" oninput="markUnsaved('experience')">
+                            <div class="dynamic-list-container">
+                                <div id="experience-list"></div>
+                                <button type="button" class="btn-secondary" onclick="addExperienceItem()">+ Add Experience Item</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Contact -->
+                    <section id="sec-contact" class="section-panel">
+                        <div class="section-header">
+                            <h2>Contact Info</h2>
+                            <button class="btn-primary" onclick="saveSection('contact')">Save Changes</button>
+                        </div>
+                        <form id="form-contact" oninput="markUnsaved('contact')">
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" name="address">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" name="phone">
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Settings -->
+                    <section id="sec-settings" class="section-panel">
+                        <div class="section-header">
+                            <h2>Settings</h2>
+                            <button class="btn-primary" onclick="saveSection('settings')">Save Settings</button>
+                        </div>
+                        <form id="form-settings" oninput="markUnsaved('settings')">
+                            <div class="form-group">
+                                <label>Site Name</label>
+                                <input type="text" name="siteName">
+                            </div>
+                            <div class="form-group">
+                                <label>Footer Text</label>
+                                <input type="text" name="footerText">
+                                <div class="hint">Leave empty to keep each page's own footer. If filled, this text replaces the footer on both pages.</div>
+                            </div>
+                        </form>
+                        
+                        <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border);">
+                            <h3>Admin Access</h3>
+                            <div class="form-group" style="max-width:300px;">
+                                <label>Current Password</label>
+                                <input type="password" id="current-password" autocomplete="current-password">
+                            </div>
+                            <div class="form-group" style="max-width:300px;">
+                                <label>New Password (min. 6 characters)</label>
+                                <input type="password" id="new-password" autocomplete="new-password">
+                            </div>
+                            <button class="btn-secondary" onclick="updatePassword()">Update Password</button>
+                        </div>
+
+                        <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border);">
+                            <h3>Danger Zone</h3>
+                            <p style="color:var(--text-muted); margin-bottom:1rem;">Resetting deletes all saved content from Firebase. The website falls back to the content built into its HTML files.</p>
+                            <button class="btn-danger" onclick="confirmReset()">Delete All Saved Content</button>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Confirmation Modal -->
+    <div id="modal-overlay">
+        <div class="modal-card">
+            <h3>Are you sure?</h3>
+            <p id="modal-message">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-danger" id="modal-confirm-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           PARMXIO Admin — Firebase edition
+           Data lives in Firestore (siteContent/<key>, siteMedia/banner).
+           Login = Firebase Authentication (email + password).
+           Nothing is stored in localStorage any more.
+           ===================================================================== */
+
+        /* ================= Default content =================
+           Mirrors the built-in HTML of index.html / index2.html, so a section that has
+           never been saved shows exactly what is live on the site. */
+        const DEFAULTS = {
+            "tsedio_hero1": {
+                "kicker": "Founder's note · November 2024",
+                "title": "A company <span class=\"pop\">named</span> before it had an office.",
+                "subtitle": "In November 2024, sitting in a Grade 9 classroom, Ashish Rajput named a technology company that didn't exist yet. No team. No funding. Just a name — and the discipline to keep it. This is the story of PARMXIO.",
+                "meta": [
+                    {
+                        "bold": "Ashish Rajput",
+                        "text": "Founder"
+                    },
+                    {
+                        "bold": "Nov 2024",
+                        "text": "Idea established"
+                    },
+                    {
+                        "bold": "India → World",
+                        "text": "Long-term vision"
+                    }
+                ]
+            },
+            "tsedio_hero2": {
+                "eyebrow": "Digital Copywriting &amp; Web Development",
+                "nameHtml": "<em>Connecting</em><br>worlds<br>through words.",
+                "tagline": "Hi, I'm <strong style=\"color:var(--text)\">Ashish Rajput</strong> — a class 10th student from Lucknow, building real projects and learning logic one line at a time."
+            },
+            "tsedio_roadmap": [
+                {
+                    "title": "AI Platform"
+                },
+                {
+                    "title": "Smart Chatbots"
+                },
+                {
+                    "title": "Educational Apps"
+                },
+                {
+                    "title": "Business Management Software"
+                },
+                {
+                    "title": "Cloud Solutions"
+                },
+                {
+                    "title": "Cybersecurity Tools"
+                },
+                {
+                    "title": "Mobile Applications"
+                },
+                {
+                    "title": "Website Development Platform"
+                },
+                {
+                    "title": "Automation Systems"
+                },
+                {
+                    "title": "Digital Productivity Tools"
+                }
+            ],
+            "tsedio_links": [
+                {
+                    "num": "01",
+                    "title": "Hirauli Website",
+                    "url": "https://hirauli.site.je"
+                },
+                {
+                    "num": "02",
+                    "title": "Stream",
+                    "url": "https://cam.66ghz.com"
+                },
+                {
+                    "num": "03",
+                    "title": "FEA Broadcast",
+                    "url": "https://fea.22web.org"
+                }
+            ],
+            "tsedio_projects": [
+                {
+                    "num": "01 / Hirauli",
+                    "name": "Hirauli Site",
+                    "desc": "Our village website — a digital identity for Hirauli village with gallery, AI assistant, and community features.",
+                    "url": "http://hirauli.site.je"
+                },
+                {
+                    "num": "02 / Stream",
+                    "name": "Cam Stream",
+                    "desc": "A WebRTC-based live streaming and camera monitoring system built for real-time viewing.",
+                    "url": "https://cam.66ghz.com"
+                },
+                {
+                    "num": "03 / FEA",
+                    "name": "FEA Broadcast",
+                    "desc": "A Firebase-powered real-time broadcast platform for Freedom Employability Academy with live messaging and polls.",
+                    "url": "https://fea.22web.org"
+                }
+            ],
+            "tsedio_banner": {
+                "enabled": false,
+                "hasImage": false
+            },
+            "tsedio_about": {
+                "heading": "Learner.<br>Builder.<br><em>Creator.</em>",
+                "body": "I am Ashish Rajput, a student of class 10th, learning logic and web development. Recently, I made some projects like our village website — proving that age is no barrier to building something real.",
+                "stats": [
+                    {
+                        "num": "3+",
+                        "label": "Live Projects"
+                    },
+                    {
+                        "num": "2026",
+                        "label": "Current Year"
+                    },
+                    {
+                        "num": "10th",
+                        "label": "Class"
+                    }
+                ]
+            },
+            "tsedio_mission": [
+                "Build modern, genuinely useful software",
+                "Make artificial intelligence accessible to everyone, not just large companies",
+                "Create smart digital solutions for education, business, and daily life",
+                "Deliver technology that is secure, fast, and dependable",
+                "Encourage Indian youth to move further into technology"
+            ],
+            "tsedio_vision": {
+                "title": "Where it's meant to go",
+                "paragraphs": [
+                    "To become a global technology company recognized for its innovation, quality, and reliability — one that starts in India and eventually builds for people everywhere, not just at home.",
+                    "PARMXIO's story is proof that age has no bearing on the size of an idea. If a Grade 9 student can picture his future company, any young person can turn a thought like that into something real."
+                ]
+            },
+            "tsedio_values": [
+                "Innovation",
+                "Honesty",
+                "Quality",
+                "Creativity",
+                "Teamwork",
+                "Customer Satisfaction",
+                "Continuous Learning",
+                "Digital Excellence",
+                "Respect",
+                "Responsibility"
+            ],
+            "tsedio_patterns": [
+                "Join our team and grow more in life.",
+                "Create new things with us.",
+                "Don't stay alone — join at least one team.",
+                "Grow yourself with teamwork."
+            ],
+            "tsedio_experience": [
+                {
+                    "year": "2024 – Present",
+                    "role": "Web Developer",
+                    "org": "PARMXIO / Hirauli Projects"
+                },
+                {
+                    "year": "2024",
+                    "role": "Village Website Builder",
+                    "org": "Hirauli, Varanasi"
+                },
+                {
+                    "year": "2024",
+                    "role": "Firebase Developer",
+                    "org": "FEA Broadcast Platform"
+                },
+                {
+                    "year": "Ongoing",
+                    "role": "Student",
+                    "org": "Class 10th, Lucknow UP"
+                }
+            ],
+            "tsedio_contact": {
+                "address": "Lucknow, Uttar Pradesh, India",
+                "email": "ashish7356836@gmail.com",
+                "phone": "+91 7376529017"
+            },
+            "tsedio_settings": {
+                "siteName": "PARMXIO",
+                "footerText": ""
+            }
+        };
+
+        const DB_KEYS = Object.keys(DEFAULTS);
+
+        const SECTIONS = [
+            { id: 'dashboard', icon: '🏠', label: 'Dashboard' },
+            { id: 'hero', icon: '🎯', label: 'Hero · Company page' },
+            { id: 'hero2', icon: '🧑‍💻', label: 'Hero · Portfolio page' },
+            { id: 'roadmap', icon: '💡', label: 'Ideas & Roadmap' },
+            { id: 'links-projects', icon: '🔗', label: 'Links & Projects' },
+            { id: 'banner', icon: '📸', label: 'Photos & Banner' },
+            { id: 'about', icon: '📝', label: 'About' },
+            { id: 'mission-vision', icon: '🎯', label: 'Mission & Vision' },
+            { id: 'values', icon: '💎', label: 'Core Values' },
+            { id: 'patterns', icon: '📋', label: 'Patterns / Philosophy' },
+            { id: 'experience', icon: '💼', label: 'Experience' },
+            { id: 'contact', icon: '📞', label: 'Contact' },
+            { id: 'settings', icon: '⚙️', label: 'Settings' }
+        ];
+
+        /* ================= Small helpers ================= */
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        const clone = o => JSON.parse(JSON.stringify(o));
+        const rebrand = v => {
+            if (typeof v === 'string') return v.replace(/\bTsedio\b(?!\.\w)/gi, 'PARMXIO');
+            if (Array.isArray(v)) return v.map(rebrand);
+            if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, value]) => [k, rebrand(value)]));
+            return v;
+        };
+
+        // Force a value (from Firestore / an imported file) into the same shape as its default.
+        // Returns undefined when the top-level type is wrong, so callers can fall back to defaults.
+        function conform(val, tmpl) {
+            if (Array.isArray(tmpl)) {
+                if (!Array.isArray(val)) return undefined;
+                const t0 = tmpl[0];
+                return val.map(v => (typeof t0 === 'string')
+                    ? (v == null ? '' : String(v))
+                    : conform(v, t0)).filter(v => v !== undefined);
+            }
+            if (tmpl && typeof tmpl === 'object') {
+                if (!val || typeof val !== 'object' || Array.isArray(val)) return undefined;
+                const out = {};
+                Object.keys(tmpl).forEach(k => {
+                    const c = conform(val[k], tmpl[k]);
+                    out[k] = c === undefined ? clone(tmpl[k]) : c;
+                });
+                return out;
+            }
+            if (typeof tmpl === 'boolean') return !!val;
+            return val == null ? '' : String(val);
+        }
+
+        /* ================= State ================= */
+        let db = null;                 // window.TsedioDB (Firebase adapter, defined at the bottom of the page)
+        let currentUser = null;
+        let currentTab = 'dashboard';
+        let unsavedTabs = new Set();
+        let appData = {};              // what the forms show (Firestore value, or default if never saved)
+        let savedKeys = new Set();     // keys that really exist in Firestore
+        let bannerImage = '';          // data URL stored in siteMedia/banner
+        let dataLoaded = false;        // saving is blocked until a load succeeded (never overwrite blindly)
+        let appStarted = false;
+        let isSaving = false;
+
+        /* ================= Error messages ================= */
+        function friendlyError(e) {
+            const code = (e && e.code) || '';
+            const map = {
+                'auth/invalid-credential': 'Wrong email or password.',
+                'auth/wrong-password': 'Wrong email or password.',
+                'auth/user-not-found': 'Wrong email or password.',
+                'auth/invalid-login-credentials': 'Wrong email or password.',
+                'auth/invalid-email': 'That email address is not valid.',
+                'auth/missing-password': 'Enter your password.',
+                'auth/too-many-requests': 'Too many attempts. Wait a few minutes or reset your password.',
+                'auth/network-request-failed': 'Network problem. Check your internet and try again.',
+                'auth/user-disabled': 'This account has been disabled in Firebase.',
+                'auth/weak-password': 'New password must be at least 6 characters.',
+                'auth/requires-recent-login': 'Please log out, log in again and retry.',
+                'auth/operation-not-allowed': 'Enable Email/Password sign-in in Firebase Console → Authentication → Sign-in method.',
+                'auth/unauthorized-domain': 'This domain is not authorized. Add it in Firebase Console → Authentication → Settings → Authorized domains.',
+                'auth/invalid-api-key': 'Invalid apiKey in firebase-config.js.',
+                'permission-denied': 'Permission denied. Check that firestore.rules is published and contains your admin UID.',
+                'unauthenticated': 'You are not logged in. Log in again.',
+                'unavailable': 'Firebase is unreachable right now. Check your internet and retry.',
+                'timeout': 'No response from Firebase (slow or offline). The change may not be saved — retry.',
+                'failed-precondition': 'Firestore is not ready. Make sure a Firestore database has been created in your Firebase project.',
+                'resource-exhausted': 'Firebase quota exceeded for today.',
+                'not-found': 'Firestore database not found. Create one in Firebase Console → Firestore Database.'
+            };
+            return map[code] || (e && e.message) || 'Something went wrong.';
+        }
+
+        /* ================= Login / session ================= */
+        function showLoginMessage(msg, kind) {
+            const el = $('login-msg');
+            el.textContent = msg || '';
+            el.className = 'login-msg ' + (kind || 'info');
+            el.style.display = msg ? 'block' : 'none';
+        }
+        function setLoginBusy(busy, label) {
+            const b = $('login-btn');
+            b.disabled = !!busy;
+            b.textContent = busy ? (label || 'Please wait…') : 'Login';
+        }
+        function showLogin() {
+            const l = $('login-screen');
+            l.style.opacity = '1';
+            l.style.visibility = 'visible';
+            $('app-container').style.display = 'none';
+        }
+        function hideLogin() {
+            const l = $('login-screen');
+            l.style.opacity = '0';
+            l.style.visibility = 'hidden';
+            $('app-container').style.display = 'flex';
+        }
+
+        function bootAdmin() {
+            db = window.TsedioDB;
+            if (!db || !db.ready) {
+                const msg = (db && db.error === 'config')
+                    ? 'Firebase is not configured yet. Open firebase-config.js and paste your Firebase web config (see SETUP.md).'
+                    : 'Could not load Firebase. Check your internet connection and refresh the page.';
+                showLoginMessage(msg, 'error');
+                setLoginBusy(true, 'Unavailable');
+                return;
+            }
+            setLoginBusy(false);
+            db.onAuth(user => {
+                if (user) {
+                    currentUser = user;
+                    startApp();
+                } else if (appStarted) {
+                    location.reload();
+                } else {
+                    showLogin();
+                    $('login-pass').focus();
+                }
+            });
+        }
+
+        async function doLogin() {
+            if (!db || !db.ready) return;
+            const email = $('login-email').value.trim();
+            const pass = $('login-pass').value;
+            if (!email || !pass) { showLoginMessage('Enter both email and password.', 'error'); return; }
+            showLoginMessage('');
+            setLoginBusy(true, 'Signing in…');
+            try {
+                await db.login(email, pass);          // onAuth() fires next and starts the app
+            } catch (e) {
+                showLoginMessage(friendlyError(e), 'error');
+                setLoginBusy(false);
+            }
+        }
+
+        async function forgotPassword() {
+            if (!db || !db.ready) return;
+            const email = $('login-email').value.trim();
+            if (!email) { showLoginMessage('Type your email above first, then click "Forgot password?".', 'info'); return; }
+            try {
+                await db.resetPassword(email);
+                showLoginMessage('If an account exists for that email, a password reset link has been sent.', 'success');
+            } catch (e) {
+                showLoginMessage(friendlyError(e), 'error');
+            }
+        }
+
+        async function logout() {
+            try { await db.logout(); } catch (e) { /* onAuth handles the rest */ }
+            location.reload();
+        }
+
+        async function startApp() {
+            if (appStarted) return;
+            appStarted = true;
+            hideLogin();
+            $('user-email').textContent = (currentUser && currentUser.email) || '';
+            buildNavigation();
+            await loadRemoteData();
+        }
+
+        /* ================= Load from Firestore ================= */
+        async function loadRemoteData() {
+            $('load-error').style.display = 'none';
+            $('loading-note').style.display = 'block';
+            dataLoaded = false;
+            try {
+                const res = await db.loadAll();
+                const content = res.content || {};
+                savedKeys = new Set();
+                DB_KEYS.forEach(k => {
+                    const c = (k in content) ? conform(content[k], DEFAULTS[k]) : undefined;
+                    if (c !== undefined) { appData[k] = rebrand(c); savedKeys.add(k); }
+                    else appData[k] = clone(DEFAULTS[k]);
+                });
+                bannerImage = (typeof res.banner === 'string') ? res.banner : '';
+                dataLoaded = true;
+                populateAllForms();
+                updateDashboardStats();
+            } catch (e) {
+                console.error(e);
+                $('load-error-text').textContent = 'Could not load data from Firebase: ' + friendlyError(e) + ' Saving is disabled until this works.';
+                $('load-error').style.display = 'flex';
+            } finally {
+                $('loading-note').style.display = 'none';
+            }
+        }
+
+        /* ================= Navigation & UI ================= */
+        function buildNavigation() {
+            const nav = $('nav-menu');
+            nav.innerHTML = SECTIONS.map(s => `
+                <div class="nav-item ${s.id === currentTab ? 'active' : ''}" id="nav-${s.id}" onclick="switchTab('${s.id}')">
+                    <span class="nav-icon">${s.icon}</span>
+                    <span>${s.label}</span>
+                    <div class="unsaved-dot"></div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+
+            $(`nav-${tabId}`).classList.add('active');
+            $(`sec-${tabId}`).classList.add('active');
+
+            currentTab = tabId;
+            if (window.innerWidth <= 768) {
+                toggleSidebar(); // auto close on mobile
+            }
+        }
+
+        function toggleSidebar() {
+            $('sidebar').classList.toggle('open');
+        }
+
+        function markUnsaved(tabId) {
+            unsavedTabs.add(tabId);
+            const n = $(`nav-${tabId}`);
+            if (n) n.classList.add('unsaved');
+        }
+
+        function clearUnsaved(tabId) {
+            unsavedTabs.delete(tabId);
+            const n = $(`nav-${tabId}`);
+            if (n) n.classList.remove('unsaved');
+        }
+
+        window.addEventListener('beforeunload', e => {
+            if (unsavedTabs.size) { e.preventDefault(); e.returnValue = ''; }
+        });
+
+        function showToast(message, type = 'success') {
+            const container = $('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = (type === 'success' ? '✓ ' : '⚠ ') + esc(message);
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, type === 'error' ? 5000 : 3000);
+        }
+
+        function showModal(msg, onConfirm) {
+            $('modal-message').textContent = msg;
+            $('modal-confirm-btn').onclick = () => {
+                closeModal();
+                onConfirm();
+            };
+            $('modal-overlay').classList.add('active');
+        }
+
+        function closeModal() {
+            $('modal-overlay').classList.remove('active');
+        }
+
+        function updateDashboardStats() {
+            $('stat-roadmap').textContent = (appData.tsedio_roadmap || []).length;
+            $('stat-links').textContent = (appData.tsedio_links || []).length + (appData.tsedio_projects || []).length;
+            $('stat-values').textContent = (appData.tsedio_values || []).length;
+            $('stat-experience').textContent = (appData.tsedio_experience || []).length;
+            $('stat-saved').textContent = `${savedKeys.size} / ${DB_KEYS.length}`;
+        }
+
+        /* ================= Form population ================= */
+        const POPULATE = {
+            'hero'() {
+                const h = appData.tsedio_hero1, f = document.forms['form-hero'];
+                f.elements['kicker'].value = h.kicker;
+                f.elements['title'].value = h.title;
+                f.elements['subtitle'].value = h.subtitle;
+                renderHeroMeta(h.meta);
+            },
+            'hero2'() {
+                const h = appData.tsedio_hero2, f = document.forms['form-hero2'];
+                f.elements['eyebrow'].value = h.eyebrow;
+                f.elements['nameHtml'].value = h.nameHtml;
+                f.elements['tagline'].value = h.tagline;
+            },
+            'roadmap'() { renderRoadmap(appData.tsedio_roadmap); },
+            'links-projects'() {
+                renderLinks(appData.tsedio_links);
+                renderProjects(appData.tsedio_projects);
+            },
+            'banner'() {
+                const b = appData.tsedio_banner;
+                document.forms['form-banner'].elements['enabled'].checked = !!b.enabled;
+                $('banner-imagedata').value = bannerImage;
+                const p = $('banner-preview');
+                p.src = bannerImage || '';
+                p.style.display = bannerImage ? 'block' : 'none';
+            },
+            'about'() {
+                const a = appData.tsedio_about, f = document.forms['form-about'];
+                f.elements['heading'].value = a.heading;
+                f.elements['body'].value = a.body;
+                renderAboutStats(a.stats);
+            },
+            'mission-vision'() {
+                renderMission(appData.tsedio_mission);
+                const v = appData.tsedio_vision;
+                document.forms['form-mission-vision'].elements['visionTitle'].value = v.title;
+                renderVisionParagraphs(v.paragraphs);
+            },
+            'values'() { renderValues(appData.tsedio_values); },
+            'patterns'() { renderPatterns(appData.tsedio_patterns); },
+            'experience'() { renderExperience(appData.tsedio_experience); },
+            'contact'() {
+                const c = appData.tsedio_contact, f = document.forms['form-contact'];
+                f.elements['address'].value = c.address;
+                f.elements['email'].value = c.email;
+                f.elements['phone'].value = c.phone;
+            },
+            'settings'() {
+                const s = appData.tsedio_settings, f = document.forms['form-settings'];
+                f.elements['siteName'].value = s.siteName;
+                f.elements['footerText'].value = s.footerText;
+            }
+        };
+
+        function populateAllForms() {
+            Object.values(POPULATE).forEach(fn => fn());
+            unsavedTabs.clear();
+            document.querySelectorAll('.nav-item.unsaved').forEach(n => n.classList.remove('unsaved'));
+        }
+
+        /* ================= Collect + validate a section ================= */
+        const val = el => (el ? el.value : '').trim();
+        const rows = sel => Array.from(document.querySelectorAll(sel));
+
+        function cleanUrl(u, label) {
+            u = (u || '').trim();
+            if (!u) return '';
+            if (/^https?:\/\//i.test(u)) return u;
+            if (/^[a-z][a-z0-9+.-]*:/i.test(u)) throw new Error(`${label}: only http/https links are allowed.`);
+            return 'https://' + u.replace(/^\/+/, '');
+        }
+
+        // returns { entries: {firestoreKey: value}, banner?: string }   (banner undefined = leave image untouched)
+        function collectSection(id) {
+            switch (id) {
+                case 'hero': {
+                    const f = document.forms['form-hero'];
+                    const meta = rows('.hero-meta-row').map(r => ({ bold: val(r.querySelector('.m-bold')), text: val(r.querySelector('.m-text')) }))
+                        .filter(m => m.bold || m.text);
+                    return { entries: { tsedio_hero1: {
+                        kicker: val(f.elements['kicker']), title: val(f.elements['title']),
+                        subtitle: val(f.elements['subtitle']), meta } } };
+                }
+                case 'hero2': {
+                    const f = document.forms['form-hero2'];
+                    return { entries: { tsedio_hero2: {
+                        eyebrow: val(f.elements['eyebrow']), nameHtml: val(f.elements['nameHtml']),
+                        tagline: val(f.elements['tagline']) } } };
+                }
+                case 'roadmap':
+                    return { entries: { tsedio_roadmap: rows('.roadmap-row')
+                        .map(r => ({ title: val(r.querySelector('.r-title')) })).filter(x => x.title) } };
+                case 'links-projects': {
+                    const links = rows('.link-row').map((r, i) => ({
+                        num: val(r.querySelector('.l-num')), title: val(r.querySelector('.l-title')),
+                        url: val(r.querySelector('.l-url')) })).filter(x => x.num || x.title || x.url)
+                        .map((x, i) => {
+                            if (!x.url) throw new Error(`Link ${i + 1} ("${x.title || x.num}") needs a URL.`);
+                            return { ...x, url: cleanUrl(x.url, `Link ${i + 1}`) };
+                        });
+                    const projects = rows('.project-row').map(r => ({
+                        num: val(r.querySelector('.p-num')), name: val(r.querySelector('.p-name')),
+                        desc: val(r.querySelector('.p-desc')), url: val(r.querySelector('.p-url')) }))
+                        .filter(x => x.num || x.name || x.desc || x.url)
+                        .map((x, i) => {
+                            if (!x.url) throw new Error(`Project ${i + 1} ("${x.name || x.num}") needs a URL.`);
+                            return { ...x, url: cleanUrl(x.url, `Project ${i + 1}`) };
+                        });
+                    return { entries: { tsedio_links: links, tsedio_projects: projects } };
+                }
+                case 'banner': {
+                    const enabled = document.forms['form-banner'].elements['enabled'].checked;
+                    const img = $('banner-imagedata').value;
+                    if (enabled && !img) throw new Error('Banner is enabled but no image is selected. Upload an image or untick "Enable Banner".');
+                    return { entries: { tsedio_banner: { enabled, hasImage: !!img } }, banner: img };
+                }
+                case 'about': {
+                    const f = document.forms['form-about'];
+                    const stats = rows('.about-stat-row').map(r => ({ num: val(r.querySelector('.a-num')), label: val(r.querySelector('.a-label')) }))
+                        .filter(s => s.num || s.label);
+                    return { entries: { tsedio_about: { heading: val(f.elements['heading']), body: val(f.elements['body']), stats } } };
+                }
+                case 'mission-vision': {
+                    const mission = rows('.mission-row').map(r => val(r.querySelector('input'))).filter(Boolean);
+                    const paras = rows('.vision-para-row').map(r => val(r.querySelector('textarea'))).filter(Boolean);
+                    const title = val(document.forms['form-mission-vision'].elements['visionTitle']);
+                    return { entries: { tsedio_mission: mission, tsedio_vision: { title, paragraphs: paras } } };
+                }
+                case 'values':
+                    return { entries: { tsedio_values: rows('.value-row').map(r => val(r.querySelector('input'))).filter(Boolean) } };
+                case 'patterns':
+                    return { entries: { tsedio_patterns: rows('.pattern-row').map(r => val(r.querySelector('input'))).filter(Boolean) } };
+                case 'experience':
+                    return { entries: { tsedio_experience: rows('.exp-row').map(r => ({
+                        year: val(r.querySelector('.e-year')), role: val(r.querySelector('.e-role')),
+                        org: val(r.querySelector('.e-org')) })).filter(x => x.year || x.role || x.org) } };
+                case 'contact': {
+                    const f = document.forms['form-contact'];
+                    const c = { address: val(f.elements['address']), email: val(f.elements['email']), phone: val(f.elements['phone']) };
+                    if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) throw new Error('Contact email is not a valid email address.');
+                    return { entries: { tsedio_contact: c } };
+                }
+                case 'settings': {
+                    const f = document.forms['form-settings'];
+                    return { entries: { tsedio_settings: { siteName: val(f.elements['siteName']), footerText: val(f.elements['footerText']) } } };
+                }
+            }
+            throw new Error('Unknown section: ' + id);
+        }
+
+        function setSaveBusy(sectionId, busy) {
+            const btn = document.querySelector(`#sec-${sectionId} .section-header .btn-primary`);
+            if (btn) { btn.disabled = busy; btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = busy ? 'Saving…' : btn.dataset.label; }
+        }
+
+        async function saveSection(sectionId) {
+            if (isSaving) return;
+            if (!dataLoaded) { showToast('Data has not loaded from Firebase yet — use Retry first.', 'error'); return; }
+            let collected;
+            try { collected = collectSection(sectionId); }
+            catch (e) { showToast(e.message, 'error'); return; }
+
+            isSaving = true;
+            setSaveBusy(sectionId, true);
+            try {
+                await db.save(collected.entries, collected.banner);
+                Object.keys(collected.entries).forEach(k => { appData[k] = collected.entries[k]; savedKeys.add(k); });
+                if (collected.banner !== undefined) bannerImage = collected.banner;
+                POPULATE[sectionId] && POPULATE[sectionId]();   // re-render so removed blank rows disappear
+                updateDashboardStats();
+                clearUnsaved(sectionId);
+                showToast('Saved to Firebase');
+            } catch (e) {
+                console.error(e);
+                showToast(friendlyError(e), 'error');
+            } finally {
+                isSaving = false;
+                setSaveBusy(sectionId, false);
+            }
+        }
+
+        /* ================= Dynamic list helpers ================= */
+        function removeRow(btn) {
+            const form = btn.closest('form');
+            btn.closest('.dynamic-item').remove();
+            // remove doesn't fire "input", so mark the section unsaved by hand
+            if (form) markUnsaved(form.id.replace('form-', ''));
+        }
+
+                // Hero Meta
+        function renderHeroMeta(items) {
+            document.getElementById('hero-meta-list').innerHTML = items.map(item => getHeroMetaRow(item)).join('');
+        }
+        function getHeroMetaRow(item = {bold:'', text:''}) {
+            return `
+                <div class="dynamic-item hero-meta-row">
+                    <div class="form-group"><input type="text" class="m-bold" value="${esc(item.bold)}" placeholder="Bold Text"></div>
+                    <div class="form-group"><input type="text" class="m-text" value="${esc(item.text)}" placeholder="Normal Text"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addHeroMeta() { 
+            document.getElementById('hero-meta-list').insertAdjacentHTML('beforeend', getHeroMetaRow()); 
+            markUnsaved('hero');
+        }
+
+        // Roadmap
+        function renderRoadmap(items) {
+            document.getElementById('roadmap-list').innerHTML = items.map(item => getRoadmapRow(item)).join('');
+        }
+        function getRoadmapRow(item = {title:''}) {
+            return `
+                <div class="dynamic-item roadmap-row">
+                    <div class="form-group"><input type="text" class="r-title" value="${esc(item.title)}" placeholder="Roadmap Idea"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addRoadmapItem() { document.getElementById('roadmap-list').insertAdjacentHTML('beforeend', getRoadmapRow()); markUnsaved('roadmap'); }
+
+        // Links
+        function renderLinks(items) {
+            document.getElementById('links-list').innerHTML = items.map(item => getLinkRow(item)).join('');
+        }
+        function getLinkRow(item = {num:'', title:'', url:''}) {
+            return `
+                <div class="dynamic-item link-row">
+                    <div class="form-group" style="flex: 0.3;"><input type="text" class="l-num" value="${esc(item.num)}" placeholder="Num"></div>
+                    <div class="form-group"><input type="text" class="l-title" value="${esc(item.title)}" placeholder="Title"></div>
+                    <div class="form-group"><input type="text" class="l-url" value="${esc(item.url)}" placeholder="URL"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addLinkItem() { document.getElementById('links-list').insertAdjacentHTML('beforeend', getLinkRow()); markUnsaved('links-projects'); }
+
+        // Projects
+        function renderProjects(items) {
+            document.getElementById('projects-list').innerHTML = items.map(item => getProjectRow(item)).join('');
+        }
+        function getProjectRow(item = {num:'', name:'', desc:'', url:''}) {
+            return `
+                <div class="dynamic-item project-row" style="flex-wrap:wrap;">
+                    <div class="form-group" style="flex: 0.3; min-width:80px;"><input type="text" class="p-num" value="${esc(item.num)}" placeholder="Num"></div>
+                    <div class="form-group" style="flex: 1; min-width:150px;"><input type="text" class="p-name" value="${esc(item.name)}" placeholder="Name"></div>
+                    <div class="form-group" style="flex: 1; min-width:150px;"><input type="text" class="p-url" value="${esc(item.url)}" placeholder="URL"></div>
+                    <div class="form-group" style="flex: 100%;"><input type="text" class="p-desc" value="${esc(item.desc)}" placeholder="Description"></div>
+                    <button type="button" class="remove-item-btn" style="position:absolute; right:5px; top:5px;" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addProjectItem() { document.getElementById('projects-list').insertAdjacentHTML('beforeend', getProjectRow()); markUnsaved('links-projects'); }
+
+        // About Stats
+        function renderAboutStats(items) {
+            document.getElementById('about-stats-list').innerHTML = items.map(item => getAboutStatRow(item)).join('');
+        }
+        function getAboutStatRow(item = {num:'', label:''}) {
+            return `
+                <div class="dynamic-item about-stat-row">
+                    <div class="form-group"><input type="text" class="a-num" value="${esc(item.num)}" placeholder="Number (e.g. 3+)"></div>
+                    <div class="form-group"><input type="text" class="a-label" value="${esc(item.label)}" placeholder="Label"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addAboutStat() { document.getElementById('about-stats-list').insertAdjacentHTML('beforeend', getAboutStatRow()); markUnsaved('about'); }
+
+        // Mission
+        function renderMission(items) {
+            document.getElementById('mission-list').innerHTML = items.map(str => getMissionRow(str)).join('');
+        }
+        function getMissionRow(val = '') {
+            return `
+                <div class="dynamic-item mission-row">
+                    <div class="form-group"><input type="text" value="${esc(val)}" placeholder="Mission Statement"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addMissionPoint() { document.getElementById('mission-list').insertAdjacentHTML('beforeend', getMissionRow()); markUnsaved('mission-vision'); }
+
+        // Vision Paragraphs
+        function renderVisionParagraphs(items) {
+            document.getElementById('vision-paragraphs-list').innerHTML = items.map(str => getVisionParaRow(str)).join('');
+        }
+        function getVisionParaRow(val = '') {
+            return `
+                <div class="dynamic-item vision-para-row">
+                    <div class="form-group"><textarea placeholder="Paragraph text...">${esc(val)}</textarea></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addVisionParagraph() { document.getElementById('vision-paragraphs-list').insertAdjacentHTML('beforeend', getVisionParaRow()); markUnsaved('mission-vision'); }
+
+        // Values
+        function renderValues(items) {
+            document.getElementById('values-list').innerHTML = items.map(str => getValueRow(str)).join('');
+        }
+        function getValueRow(val = '') {
+            return `
+                <div class="dynamic-item value-row">
+                    <div class="form-group"><input type="text" value="${esc(val)}" placeholder="Value (e.g. Innovation)"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addValueItem() { document.getElementById('values-list').insertAdjacentHTML('beforeend', getValueRow()); markUnsaved('values'); }
+
+        // Patterns
+        function renderPatterns(items) {
+            document.getElementById('patterns-list').innerHTML = items.map(str => getPatternRow(str)).join('');
+        }
+        function getPatternRow(val = '') {
+            return `
+                <div class="dynamic-item pattern-row">
+                    <div class="form-group"><input type="text" value="${esc(val)}" placeholder="Pattern Rule"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addPatternItem() { document.getElementById('patterns-list').insertAdjacentHTML('beforeend', getPatternRow()); markUnsaved('patterns'); }
+
+        // Experience
+        function renderExperience(items) {
+            document.getElementById('experience-list').innerHTML = items.map(item => getExperienceRow(item)).join('');
+        }
+        function getExperienceRow(item = {year:'', role:'', org:''}) {
+            return `
+                <div class="dynamic-item exp-row">
+                    <div class="form-group" style="flex:0.5;"><input type="text" class="e-year" value="${esc(item.year)}" placeholder="Year"></div>
+                    <div class="form-group"><input type="text" class="e-role" value="${esc(item.role)}" placeholder="Role"></div>
+                    <div class="form-group"><input type="text" class="e-org" value="${esc(item.org)}" placeholder="Organization"></div>
+                    <button type="button" class="remove-item-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+        function addExperienceItem() { document.getElementById('experience-list').insertAdjacentHTML('beforeend', getExperienceRow()); markUnsaved('experience'); }
+
+        /* ================= Banner image ================= */
+        const MAX_IMAGE_CHARS = 800000;   // Firestore documents are limited to 1 MiB
+
+        function readAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(r.result);
+                r.onerror = () => reject(new Error('Could not read the image file.'));
+                r.readAsDataURL(file);
+            });
+        }
+
+        // Shrinks an image (data URL) until it fits into one Firestore document.
+        function compressImage(dataUrl) {
+            if (!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(dataUrl)) return Promise.reject(new Error('Unsupported image format (use PNG, JPG, WEBP or GIF).'));
+            if (dataUrl.length <= MAX_IMAGE_CHARS) return Promise.resolve(dataUrl);   // already small enough — keep as is
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 1600;
+                    const base = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+                    let scale = 1, quality = 0.9;
+                    for (let attempt = 0; attempt < 14; attempt++) {
+                        const c = document.createElement('canvas');
+                        c.width = Math.max(1, Math.round(img.naturalWidth * base * scale));
+                        c.height = Math.max(1, Math.round(img.naturalHeight * base * scale));
+                        const ctx = c.getContext('2d');
+                        ctx.fillStyle = '#ffffff';                 // JPEG has no transparency
+                        ctx.fillRect(0, 0, c.width, c.height);
+                        ctx.drawImage(img, 0, 0, c.width, c.height);
+                        const out = c.toDataURL('image/jpeg', quality);
+                        if (out.length <= MAX_IMAGE_CHARS) return resolve(out);
+                        if (quality > 0.55) quality -= 0.1; else scale *= 0.8;
+                    }
+                    reject(new Error('Could not shrink this image enough. Try a smaller one.'));
+                };
+                img.onerror = () => reject(new Error('This image could not be opened.'));
+                img.src = dataUrl;
+            });
+        }
+
+        async function handleBannerUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                if (!/^image\//.test(file.type)) throw new Error('Please choose an image file.');
+                if (file.size > 15 * 1024 * 1024) throw new Error('Image is too large (max 15 MB).');
+                const small = await compressImage(await readAsDataURL(file));
+                $('banner-preview').src = small;
+                $('banner-preview').style.display = 'block';
+                $('banner-imagedata').value = small;
+                markUnsaved('banner');
+                showToast(`Image ready (${Math.round(small.length / 1024)} KB) — click Save Changes`);
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                e.target.value = '';
+            }
+        }
+
+        function clearBanner() {
+            $('banner-preview').src = '';
+            $('banner-preview').style.display = 'none';
+            $('banner-imagedata').value = '';
+            $('banner-upload').value = '';
+            markUnsaved('banner');
+        }
+
+        /* ================= Account ================= */
+        async function updatePassword() {
+            const cur = $('current-password').value;
+            const next = $('new-password').value;
+            if (!cur) { showToast('Enter your current password.', 'error'); return; }
+            if (next.length < 6) { showToast('New password must be at least 6 characters.', 'error'); return; }
+            try {
+                await db.changePassword(cur, next);
+                $('current-password').value = '';
+                $('new-password').value = '';
+                showToast('Password updated');
+            } catch (e) {
+                showToast(friendlyError(e), 'error');
+            }
+        }
+
+        /* ================= Export / Import / Reset ================= */
+        function exportData() {
+            if (!dataLoaded) { showToast('Nothing to export — data has not loaded.', 'error'); return; }
+            const out = { _meta: { app: 'tsedio-admin', version: 2, exportedAt: new Date().toISOString() } };
+            DB_KEYS.forEach(k => { out[k] = appData[k]; });
+            out._bannerImage = bannerImage;
+            const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tsedio_backup_${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Backup downloaded');
+        }
+
+        // Accepts both the new export format and old localStorage-based backups
+        // (old files stored every value as a JSON *string*, and included the admin password — which is ignored).
+        async function handleImport(e) {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            if (!dataLoaded) { showToast('Data has not loaded from Firebase yet — use Retry first.', 'error'); return; }
+            try {
+                let raw;
+                try { raw = JSON.parse(await file.text()); } catch (_) { throw new Error('Invalid JSON file.'); }
+                if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid backup file.');
+
+                const entries = {};
+                let imgData = (typeof raw._bannerImage === 'string') ? raw._bannerImage : '';
+                DB_KEYS.forEach(k => {
+                    if (!(k in raw)) return;
+                    let v = raw[k];
+                    if (typeof v === 'string') { try { v = JSON.parse(v); } catch (_) { return; } }
+                    if (k === 'tsedio_banner' && v && typeof v === 'object' && typeof v.imageData === 'string' && v.imageData) {
+                        imgData = v.imageData;                                   // old format kept the image inside the banner object
+                        v = { enabled: !!v.enabled, hasImage: true };
+                    }
+                    const c = conform(v, DEFAULTS[k]);
+                    if (c !== undefined) entries[k] = c;
+                });
+                if (imgData) imgData = await compressImage(imgData);
+                if (entries.tsedio_banner) entries.tsedio_banner.hasImage = !!imgData;
+                else if (imgData) entries.tsedio_banner = { enabled: false, hasImage: true };
+                if (!Object.keys(entries).length) throw new Error('No valid PARMXIO data found in this file.');
+
+                const n = Object.keys(entries).length;
+                showModal(`Import ${n} section${n > 1 ? 's' : ''} from "${file.name}"? This overwrites the same sections in Firebase.`, async () => {
+                    try {
+                        await db.save(entries, entries.tsedio_banner ? imgData : undefined);
+                        showToast(`Imported ${n} sections. Reloading…`);
+                        setTimeout(() => location.reload(), 1200);
+                    } catch (err) {
+                        showToast(friendlyError(err), 'error');
+                    }
+                });
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function confirmReset() {
+            showModal('Delete ALL saved content from Firebase? The website goes back to the content built into its HTML files. Your login account is not affected.', async () => {
+                try {
+                    await db.deleteAll();
+                    showToast('All saved content deleted. Reloading…');
+                    setTimeout(() => location.reload(), 1200);
+                } catch (err) {
+                    showToast(friendlyError(err), 'error');
+                }
+            });
+        }
+
+        /* ================= Start ================= */
+        if (window.innerWidth <= 768) $('mobile-close-btn').style.display = 'block';
+        if (window.TsedioDB) bootAdmin();
+        else window.addEventListener('tsedio-db-ready', bootAdmin, { once: true });
+    </script>
+
+    <!-- Firebase config (shared by index.html, index2.html, admin.html) -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Firebase adapter: exposes window.TsedioDB to the admin UI above -->
+    <script type="module">
+    (async () => {
+        const done = api => { window.TsedioDB = api; window.dispatchEvent(new Event('tsedio-db-ready')); };
+        const cfg = window.TSEDIO_FIREBASE_CONFIG;
+        const bad = v => !v || /PASTE_|YOUR_/i.test(String(v));
+        if (!cfg || bad(cfg.apiKey) || bad(cfg.projectId) || bad(cfg.authDomain)) return done({ ready: false, error: 'config' });
+
+        try {
+            const base = 'https://www.gstatic.com/firebasejs/11.10.0/';
+            const [{ initializeApp }, A, F] = await Promise.all([
+                import(base + 'firebase-app.js'),
+                import(base + 'firebase-auth.js'),
+                import(base + 'firebase-firestore.js')
+            ]);
+
+            const app = initializeApp(cfg);
+            const auth = A.getAuth(app);
+            await A.setPersistence(auth, A.browserSessionPersistence);   // login ends when the tab is closed
+            const store = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+
+            const withTimeout = (p, ms = 20000) => Promise.race([
+                p,
+                new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('Firebase timed out'), { code: 'timeout' })), ms))
+            ]);
+            const CONTENT = 'siteContent', MEDIA = 'siteMedia';
+
+            done({
+                ready: true,
+                onAuth: cb => A.onAuthStateChanged(auth, cb),
+                login: (email, pass) => A.signInWithEmailAndPassword(auth, email, pass),
+                logout: () => A.signOut(auth),
+                resetPassword: email => A.sendPasswordResetEmail(auth, email),
+
+                async changePassword(current, next) {
+                    const user = auth.currentUser;
+                    if (!user || !user.email) throw Object.assign(new Error('Not logged in'), { code: 'unauthenticated' });
+                    await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, current));
+                    await A.updatePassword(user, next);
+                },
+
+                // -> { content: { key: value, ... }, banner: 'data:image/...' | '' }
+                async loadAll() {
+                    const snap = await withTimeout(F.getDocs(F.collection(store, CONTENT)));
+                    const content = {};
+                    snap.forEach(d => { const x = d.data(); if (x && 'value' in x) content[d.id] = x.value; });
+                    const b = await withTimeout(F.getDoc(F.doc(store, MEDIA, 'banner')));
+                    return { content, banner: b.exists() ? (b.data().imageData || '') : '' };
+                },
+
+                // entries: { key: value }; banner: undefined = untouched, '' = delete, 'data:...' = set  (one atomic batch)
+                async save(entries, banner) {
+                    const batch = F.writeBatch(store);
+                    Object.keys(entries).forEach(k =>
+                        batch.set(F.doc(store, CONTENT, k), { value: entries[k], updatedAt: F.serverTimestamp() }));
+                    if (banner !== undefined) {
+                        const ref = F.doc(store, MEDIA, 'banner');
+                        if (banner) batch.set(ref, { imageData: banner, updatedAt: F.serverTimestamp() });
+                        else batch.delete(ref);
+                    }
+                    await withTimeout(batch.commit());
+                },
+
+                async deleteAll() {
+                    const snap = await withTimeout(F.getDocs(F.collection(store, CONTENT)));
+                    const batch = F.writeBatch(store);
+                    snap.forEach(d => batch.delete(d.ref));
+                    batch.delete(F.doc(store, MEDIA, 'banner'));
+                    await withTimeout(batch.commit());
+                }
+            });
+        } catch (e) {
+            console.error('[PARMXIO] Firebase init failed', e);
+            done({ ready: false, error: 'load', detail: String(e) });
+        }
+    })();
+    </script>
+</body>
+</html>

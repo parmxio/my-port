@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="parmxio-logo.png">
+<title>PARMXIO — A Dream Born in Grade 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cyan:#00AEC7;
+    --cyan-deep:#00838F;
+    --cyan-deeper:#00636C;
+    --ink:#03272C;
+    --ink-soft:#0A4A52;
+    --paper:#F3FCFB;
+    --paper-dim:#CFEFEE;
+    --accent:#FFD166;
+    --rule-dark: rgba(3,39,44,0.14);
+    --rule-light: rgba(243,252,251,0.22);
+    --header-h:76px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cyan);
+    color:var(--ink);
+    font-family:'Roboto', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:var(--ink);}
+
+  h1,h2,h3{font-family:'Roboto', sans-serif; font-weight:900; letter-spacing:-0.02em; line-height:1.04; color:var(--ink);}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:fixed; top:0; left:0; right:0; height:var(--header-h); z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 min(6vw,56px);
+    background:rgba(0,174,199,0.72);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--rule-dark);
+    transition:background .3s ease;
+  }
+  header.site .logo{
+    font-weight:900; font-size:20px; letter-spacing:-0.01em; color:var(--ink);
+    display:flex; align-items:center; gap:9px;
+  }
+  header.site .logo .brand-icon{width:40px; height:40px; object-fit:cover; border-radius:50%; background:#000; display:block;}
+  header.site nav{display:flex; align-items:center; gap:34px;}
+  header.site nav a.nav-link{
+    font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; opacity:.8;
+    transition:opacity .2s ease;
+  }
+  header.site nav a.nav-link:hover{opacity:1;}
+  .go-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Roboto', sans-serif; font-weight:700; font-size:14px;
+    color:var(--ink); background:var(--paper);
+    padding:11px 22px; border-radius:100px; text-decoration:none;
+    border:1px solid var(--rule-dark);
+    transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+  }
+  .go-btn:hover{
+    transform:translateY(-2px); background:var(--accent);
+    box-shadow:0 8px 22px rgba(3,39,44,0.25);
+  }
+  .go-btn svg{transition:transform .22s ease;}
+  .go-btn:hover svg{transform:translateX(3px);}
+
+  @media (max-width:720px){
+    header.site nav .nav-link{display:none;}
+  }
+
+  .wrap{position:relative; z-index:1; padding-top:var(--header-h);}
+  section{padding:min(12vw,110px) min(7vw,64px);}
+  .eyebrow{
+    font-family:'Roboto Mono', monospace;
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink-soft); display:flex; align-items:center; gap:10px; margin-bottom:22px; font-weight:500;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--ink-soft);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:calc(100svh - var(--header-h)); display:flex; flex-direction:column; justify-content:center;
+    position:relative; padding-bottom:60px;
+  }
+  .hero .kicker{
+    font-family:'Roboto Mono', monospace; font-size:13px; color:var(--ink-soft); font-weight:500;
+    letter-spacing:.12em; text-transform:uppercase; margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 7.6vw, 100px);
+    max-width:17ch;
+  }
+  .hero h1 .pop{ color:var(--paper); -webkit-text-stroke:0; background:var(--ink); padding:0 10px; box-decoration-break:clone; -webkit-box-decoration-break:clone; border-radius:6px;}
+  .hero .sub{
+    margin-top:30px; max-width:56ch; font-size:clamp(16px,1.9vw,19px);
+    color:var(--ink-soft); line-height:1.65; font-weight:400;
+  }
+  .hero .meta{
+    margin-top:50px; display:flex; gap:44px; flex-wrap:wrap;
+    font-family:'Roboto Mono', monospace; font-size:13px; color:var(--ink-soft);
+  }
+  .hero .meta b{display:block; color:var(--ink); font-family:'Roboto',sans-serif; font-size:19px; font-weight:700; margin-bottom:4px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .section-head{max-width:64ch; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,4vw,46px);}
+  .section-head p{margin-top:16px; color:var(--ink-soft); font-size:16.5px; line-height:1.7; max-width:60ch; font-weight:400;}
+
+  /* dark alternating panel wrapper */
+  .panel-dark{ background:var(--ink); color:var(--paper); }
+  .panel-dark .eyebrow{color:var(--paper-dim);}
+  .panel-dark .eyebrow::before{background:var(--paper-dim);}
+  .panel-dark h2, .panel-dark h3, .panel-dark h4{color:var(--paper);}
+  .panel-dark .section-head p{color:var(--paper-dim);}
+
+  /* ---------- Acronym schematic ---------- */
+  .schema{ display:flex; flex-direction:column; border-top:1px solid var(--rule-light); }
+  .schema-row{
+    display:grid; grid-template-columns:90px 1fr 1.4fr; gap:24px; align-items:center;
+    padding:22px 0; border-bottom:1px solid var(--rule-light);
+  }
+  .schema-row .letter{ font-size:42px; font-weight:900; color:var(--accent); }
+  .schema-row .word{font-family:'Roboto Mono', monospace; font-size:14px; letter-spacing:.05em; text-transform:uppercase; color:var(--paper); font-weight:500;}
+  .schema-row .desc{color:var(--paper-dim); font-size:15px; line-height:1.6; font-weight:400;}
+  .schema-full{
+    margin-top:30px; padding:22px 24px; border:1px dashed var(--rule-light); font-family:'Roboto Mono', monospace;
+    font-size:13px; color:var(--paper-dim); line-height:1.8;
+  }
+  .schema-full span{color:var(--paper); font-weight:500;}
+
+  /* ---------- Founder / story ---------- */
+  .story{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .story .quote-mark{font-size:70px; font-weight:900; color:var(--accent); line-height:1; margin-bottom:8px;}
+  .story blockquote{font-size:clamp(20px,2.3vw,26px); font-weight:500; line-height:1.5; font-style:italic;}
+  .story .cite{margin-top:20px; font-family:'Roboto Mono', monospace; font-size:12px; color:var(--ink-soft); letter-spacing:.06em; text-transform:uppercase; font-weight:500;}
+  .story .body p{font-size:15.5px; line-height:1.75; margin-bottom:18px; font-weight:400;}
+  .panel-dark .story .body p{color:var(--paper-dim);}
+  .story .body p:last-child{margin-bottom:0;}
+
+  /* ---------- Mission / Vision panels ---------- */
+  .panels{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule-dark); border:1px solid var(--rule-dark); border-radius:16px; overflow:hidden;}
+  .panel{background:var(--paper); padding:42px;}
+  .panel .tag{font-family:'Roboto Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan-deeper); margin-bottom:16px; font-weight:700;}
+  .panel h3{font-size:clamp(21px,2.4vw,28px); margin-bottom:16px; color:var(--ink);}
+  .panel p{color:var(--ink-soft); font-size:15px; line-height:1.75; font-weight:400;}
+  .panel ul{margin-top:16px; list-style:none;}
+  .panel li{ padding:11px 0; border-top:1px solid var(--rule-dark); font-size:14.5px; color:var(--ink-soft); display:flex; gap:10px; font-weight:400;}
+  .panel li::before{content:"—"; color:var(--cyan-deeper);}
+
+  /* ---------- Product grid ---------- */
+  .grid-products{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px;
+    background:var(--rule-light); border:1px solid var(--rule-light); border-radius:16px; overflow:hidden;
+  }
+  .card{background:var(--ink-soft); padding:26px 22px; transition:background .3s ease;}
+  .card:hover{background:#0C5D67;}
+  .card .num{font-family:'Roboto Mono', monospace; font-size:12px; color:var(--accent); font-weight:500;}
+  .card h4{font-size:18px; font-weight:700; margin-top:12px; color:var(--paper);}
+
+  /* ---------- Values strip ---------- */
+  .values{display:flex; flex-wrap:wrap; gap:12px;}
+  .chip{
+    font-family:'Roboto Mono', monospace; font-size:13px; padding:10px 18px; font-weight:500;
+    border:1px solid var(--rule-dark); border-radius:100px; color:var(--ink-soft);
+    transition:border-color .3s ease, color .3s ease, background .3s ease;
+  }
+  .chip:hover{border-color:var(--ink); color:var(--ink); background:var(--paper);}
+
+  /* ---------- Closing / CTA ---------- */
+  .closing{ text-align:center; padding-top:min(15vw,130px); padding-bottom:min(15vw,130px); }
+  .closing h2{ font-size:clamp(30px,5.6vw,60px); max-width:20ch; margin:0 auto 22px; color:var(--paper);}
+  .closing p{color:var(--paper-dim); max-width:52ch; margin:0 auto 44px; font-size:16.5px; line-height:1.7; font-weight:400;}
+  .cta{
+    display:inline-flex; align-items:center; gap:14px;
+    font-family:'Roboto', sans-serif; font-weight:700; font-size:15px; letter-spacing:.02em;
+    color:var(--ink); background:var(--accent);
+    padding:18px 34px; border-radius:100px; text-decoration:none;
+    border:1px solid var(--accent);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .cta:hover{ transform:translateY(-2px); background:var(--paper); box-shadow:0 10px 30px rgba(0,0,0,0.28); }
+  .cta svg{transition:transform .25s ease;}
+  .cta:hover svg{transform:translateX(4px);}
+
+  footer{
+    border-top:1px solid var(--rule-light); padding:30px min(7vw,64px);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:'Roboto Mono', monospace; font-size:12px; color:var(--paper-dim);
+    background:var(--ink);
+  }
+
+  @media (max-width:760px){
+    .story{grid-template-columns:1fr; gap:34px;}
+    .panels{grid-template-columns:1fr;}
+    .schema-row{grid-template-columns:46px 1fr; grid-template-areas:"letter word" "desc desc";}
+    .schema-row .letter{grid-area:letter;}
+    .schema-row .word{grid-area:word;}
+    .schema-row .desc{grid-area:desc; padding-top:8px;}
+    .hero .meta{gap:26px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="logo"><img class="brand-icon" src="parmxio-logo.png" alt="">PARMXIO</div>
+  <nav>
+    <a class="nav-link" href="#name">The name</a>
+    <a class="nav-link" href="#mission-vision">Mission</a>
+    <a class="nav-link" href="#products">Roadmap</a>
+    <a class="nav-link" href="admin.html">Admin</a>
+    <a href="index2.html" class="go-btn">
+      Go
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 8H15M15 8L9 2M15 8L9 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="kicker">Founder's note · November 2024</div>
+    <h1>A company <span class="pop">named</span> before it had an office.</h1>
+    <p class="sub">In November 2024, sitting in a Grade 9 classroom, Ashish Rajput named a technology company that didn't exist yet. No team. No funding. Just a name — and the discipline to keep it. This is the story of PARMXIO.</p>
+    <div class="meta">
+      <div><b>Ashish Rajput</b>Founder</div>
+      <div><b>Nov 2024</b>Idea established</div>
+      <div><b>India → World</b>Long-term vision</div>
+    </div>
+  </section>
+
+  <!-- ================= FULL FORM / SCHEMATIC ================= -->
+  <section id="name" class="panel-dark">
+    <div class="section-head reveal">
+      <div class="eyebrow">The name</div>
+      <h2>Seven letters, one intention</h2>
+      <p>Each letter in PARMXIO represents an idea the company is built around.</p>
+    </div>
+
+    <div class="schema reveal">
+      <div class="schema-row"><div class="letter">P</div><div class="word">Progressive</div><div class="desc">Moving forward through learning, experimentation, and meaningful progress.</div></div>
+      <div class="schema-row"><div class="letter">A</div><div class="word">Advanced</div><div class="desc">Using capable, forward-looking technology to solve real problems.</div></div>
+      <div class="schema-row"><div class="letter">R</div><div class="word">Research</div><div class="desc">Exploring ideas carefully to build informed, useful solutions.</div></div>
+      <div class="schema-row"><div class="letter">M</div><div class="word">Modern</div><div class="desc">Creating current, relevant products for changing needs.</div></div>
+      <div class="schema-row"><div class="letter">X</div><div class="word">Experience</div><div class="desc">Making technology clear, thoughtful, and useful for people.</div></div>
+      <div class="schema-row"><div class="letter">I</div><div class="word">Innovation</div><div class="desc">Turning new ideas into practical improvements.</div></div>
+      <div class="schema-row"><div class="letter">O</div><div class="word">Organization</div><div class="desc">Bringing people and work together with purpose and structure.</div></div>
+    </div>
+
+    <div class="schema-full reveal">
+      Full form → <span>Progressive · Advanced · Research · Modern · Experience · Innovation · Organization</span>
+    </div>
+  </section>
+
+  <!-- ================= FOUNDER STORY ================= -->
+  <section id="story">
+    <div class="story">
+      <div class="reveal">
+        <div class="quote-mark">"</div>
+        <blockquote>I always wanted to know how websites are built, how apps work, and how AI can answer like a human. That curiosity is what pushed me to build something of my own.</blockquote>
+        <div class="cite">— Ashish Rajput, Founder</div>
+      </div>
+      <div class="body reveal">
+        <p>Ashish has been drawn to computers and technology since childhood — not as a subject to study, but as a puzzle to take apart and understand. That habit of asking "how does this actually work" is what eventually produced PARMXIO.</p>
+        <p>When the name was chosen, there was no team and no investment behind it — only a willingness to keep learning and a clear picture of what the company should stand for.</p>
+        <p>The belief behind it is simple: given a clear goal and the persistence to keep working toward it, there's no ceiling on what a person can eventually build.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MISSION / VISION ================= -->
+  <section id="mission-vision">
+    <div class="section-head reveal">
+      <div class="eyebrow">Direction</div>
+      <h2>Mission &amp; vision</h2>
+    </div>
+    <div class="panels reveal">
+      <div class="panel">
+        <div class="tag">Mission</div>
+        <h3>What PARMXIO is working toward now</h3>
+        <ul>
+          <li>Build modern, genuinely useful software</li>
+          <li>Make artificial intelligence accessible to everyone, not just large companies</li>
+          <li>Create smart digital solutions for education, business, and daily life</li>
+          <li>Deliver technology that is secure, fast, and dependable</li>
+          <li>Encourage Indian youth to move further into technology</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="tag">Vision</div>
+        <h3>Where it's meant to go</h3>
+        <p>To become a global technology company recognized for its innovation, quality, and reliability — one that starts in India and eventually builds for people everywhere, not just at home.</p>
+        <p style="margin-top:16px;">PARMXIO's story is proof that age has no bearing on the size of an idea. If a Grade 9 student can picture his future company, any young person can turn a thought like that into something real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FUTURE PRODUCTS ================= -->
+  <section id="products" class="panel-dark">
+    <div class="section-head reveal">
+      <div class="eyebrow">Roadmap</div>
+      <h2>What PARMXIO may build</h2>
+      <p>A working list of the areas the company is expected to move into as it grows — each meant to save people time and make technology more effective.</p>
+    </div>
+    <div class="grid-products reveal">
+      <div class="card"><div class="num">01</div><h4>AI Platform</h4></div>
+      <div class="card"><div class="num">02</div><h4>Smart Chatbots</h4></div>
+      <div class="card"><div class="num">03</div><h4>Educational Apps</h4></div>
+      <div class="card"><div class="num">04</div><h4>Business Management Software</h4></div>
+      <div class="card"><div class="num">05</div><h4>Cloud Solutions</h4></div>
+      <div class="card"><div class="num">06</div><h4>Cybersecurity Tools</h4></div>
+      <div class="card"><div class="num">07</div><h4>Mobile Applications</h4></div>
+      <div class="card"><div class="num">08</div><h4>Website Development Platform</h4></div>
+      <div class="card"><div class="num">09</div><h4>Automation Systems</h4></div>
+      <div class="card"><div class="num">10</div><h4>Digital Productivity Tools</h4></div>
+    </div>
+  </section>
+
+  <!-- ================= INNOVATION / AI / QUALITY ================= -->
+  <section id="principles">
+    <div class="section-head reveal">
+      <div class="eyebrow">How PARMXIO works</div>
+      <h2>Principles behind the products</h2>
+    </div>
+    <div class="story">
+      <div class="body reveal">
+        <p><strong>Innovation first.</strong> Building something new isn't the goal by itself — it has to solve a real problem someone actually has. That's the bar every PARMXIO product is measured against.</p>
+        <p><strong>AI, put to work.</strong> Artificial intelligence is treated as one of the defining technologies of the coming years. PARMXIO's aim is AI that helps in education, business, and everyday life — not just answering questions, but supporting better decisions, saving time, and raising productivity.</p>
+      </div>
+      <div class="body reveal">
+        <p><strong>Quality and security.</strong> A digital product is only as good as its reliability. Every piece of software is expected to be secure, fast, dependable, and simple to use — with user privacy and data protection treated as non-negotiable.</p>
+        <p><strong>India, and beyond.</strong> India is becoming one of the world's major technology hubs, and PARMXIO sees itself as part of that shift — building, eventually, for people well beyond home.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CORE VALUES ================= -->
+  <section id="values">
+    <div class="section-head reveal">
+      <div class="eyebrow">Foundation</div>
+      <h2>Core values</h2>
+    </div>
+    <div class="values reveal">
+      <span class="chip">Innovation</span>
+      <span class="chip">Honesty</span>
+      <span class="chip">Quality</span>
+      <span class="chip">Creativity</span>
+      <span class="chip">Teamwork</span>
+      <span class="chip">Customer Satisfaction</span>
+      <span class="chip">Continuous Learning</span>
+      <span class="chip">Digital Excellence</span>
+      <span class="chip">Respect</span>
+      <span class="chip">Responsibility</span>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING / CTA ================= -->
+  <section class="closing panel-dark">
+    <div class="reveal">
+      <div class="eyebrow" style="justify-content:center;">Not a name. A vision.</div>
+      <h2>The first step was a name.<br>What comes next is built.</h2>
+      <p>PARMXIO began in November 2024 as one student's idea for a future company. What it becomes from here — in AI, software, cloud, and automation — is still being written.</p>
+      <a href="index2.html" class="cta">
+        Let's go
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 8H15M15 8L9 2M15 8L9 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>PARMXIO — Est. idea, Nov 2024</span>
+    <span>Founder: Ashish Rajput</span>
+  </footer>
+
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+</script>
+
+<script>
+(function () {
+  // ---- shared helpers ----
+  const E = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const isArr = Array.isArray;
+  const isObj = v => !!v && typeof v === 'object' && !isArr(v);
+  const $q = s => document.querySelector(s);
+  const safe = (name, fn) => { try { fn(); } catch (err) { console.warn('[PARMXIO] could not render "' + name + '"', err); } };
+  const rebrand = v => {
+    if (typeof v === 'string') return v.replace(/\bTsedio\b(?!\.\w)/gi, 'PARMXIO');
+    if (Array.isArray(v)) return v.map(rebrand);
+    if (isObj(v)) return Object.fromEntries(Object.entries(v).map(([k, value]) => [k, rebrand(value)]));
+    return v;
+  };
+  const url = u => {
+    u = String(u == null ? '' : u).trim();
+    if (!u) return '#';
+    if (/^https?:\/\//i.test(u)) return u;
+    return /^[a-z][a-z0-9+.-]*:/i.test(u) ? '#' : 'https://' + u.replace(/^\/+/, '');
+  };
+
+  window.tsedioApply = function (C) {
+    safe('hero', () => {
+      const h = C.tsedio_hero1; if (!isObj(h)) return;
+      if (h.kicker) { const el = $q('.hero .kicker'); if (el) el.textContent = h.kicker; }
+      if (h.title)  { const el = $q('.hero h1'); if (el) el.innerHTML = h.title; }          // HTML allowed (admin only)
+      if (h.subtitle) { const el = $q('.hero .sub'); if (el) el.textContent = h.subtitle; }
+      if (isArr(h.meta)) {
+        const el = $q('.hero .meta');
+        if (el) el.innerHTML = h.meta.map(m => `<div><b>${E(m.bold)}</b>${E(m.text)}</div>`).join('');
+      }
+    });
+
+    safe('roadmap', () => {
+      if (!isArr(C.tsedio_roadmap)) return;
+      const el = $q('.grid-products'); if (!el) return;
+      el.innerHTML = C.tsedio_roadmap.map((item, i) =>
+        `<div class="card"><div class="num">${String(i + 1).padStart(2, '0')}</div><h4>${E(item.title)}</h4></div>`).join('');
+      if (typeof io !== 'undefined') io.observe(el);
+    });
+
+    safe('mission', () => {
+      if (!isArr(C.tsedio_mission)) return;
+      const el = $q('.panels .panel:first-child ul'); if (!el) return;
+      el.innerHTML = C.tsedio_mission.map(t => `<li>${E(t)}</li>`).join('');
+    });
+
+    safe('vision', () => {
+      const v = C.tsedio_vision; if (!isObj(v)) return;
+      const pnl = $q('.panels .panel:last-child'); if (!pnl) return;
+      if (v.title) { const h3 = pnl.querySelector('h3'); if (h3) h3.textContent = v.title; }
+      if (isArr(v.paragraphs)) {
+        pnl.querySelectorAll('p').forEach(p => p.remove());
+        v.paragraphs.forEach((t, i) => {
+          const p = document.createElement('p');
+          if (i > 0) p.style.marginTop = '16px';
+          p.textContent = t;
+          pnl.appendChild(p);
+        });
+      }
+    });
+
+    safe('values', () => {
+      if (!isArr(C.tsedio_values)) return;
+      const el = $q('.values'); if (!el) return;
+      el.innerHTML = C.tsedio_values.map(t => `<span class="chip">${E(t)}</span>`).join('');
+      if (typeof io !== 'undefined') io.observe(el);
+    });
+
+    safe('settings', () => {
+      const s = C.tsedio_settings; if (!isObj(s)) return;
+      if (s.siteName) { const logo = $q('header.site .logo'); if (logo) logo.innerHTML = `<img class="brand-icon" src="parmxio-logo.png" alt="">${E(rebrand(s.siteName))}`; }
+      if (s.footerText) { const span = $q('footer span'); if (span) span.textContent = rebrand(s.footerText); }
+    });
+  };
+
+  // Banner image is stored separately (siteMedia/banner) because of Firestore's 1 MiB document limit.
+  window.tsedioApplyBanner = function (dataUrl) {
+    safe('banner', () => {
+      if (!/^data:image\//i.test(dataUrl || '')) return;
+      const h1 = $q('.hero h1'); if (!h1 || document.getElementById('tsedio-banner')) return;
+      const img = document.createElement('img');
+      img.id = 'tsedio-banner';
+      img.alt = '';
+      img.src = dataUrl;
+      img.style.cssText = 'max-width:100%;margin-bottom:20px;border-radius:8px;';
+      h1.parentNode.insertBefore(img, h1);
+    });
+  };
+})();
+</script>
+
+<!-- Firebase config + content loader. If Firebase is not configured or unreachable, the built-in HTML above simply stays. -->
+<script src="firebase-config.js"></script>
+<script type="module">
+(async () => {
+  const cfg = window.TSEDIO_FIREBASE_CONFIG;
+  const bad = v => !v || /PASTE_|YOUR_/i.test(String(v));
+  if (!cfg || bad(cfg.apiKey) || bad(cfg.projectId)) { console.info('[PARMXIO] firebase-config.js not filled in yet — showing built-in content.'); return; }
+  try {
+    const base = 'https://www.gstatic.com/firebasejs/11.10.0/';
+    const { initializeApp } = await import(base + 'firebase-app.js');
+    const { initializeFirestore, collection, query, where, documentId, getDocs, doc, getDoc } = await import(base + 'firebase-firestore.js');
+    const db = initializeFirestore(initializeApp(cfg), { experimentalAutoDetectLongPolling: true });
+
+    const KEYS = ['tsedio_hero1', 'tsedio_roadmap', 'tsedio_mission', 'tsedio_vision', 'tsedio_values', 'tsedio_settings', 'tsedio_banner'];
+    const snap = await getDocs(query(collection(db, 'siteContent'), where(documentId(), 'in', KEYS)));
+    const C = {};
+    snap.forEach(d => { const x = d.data(); if (x && 'value' in x) C[d.id] = x.value; });
+    window.tsedioApply(rebrand(C));
+
+    const b = C.tsedio_banner;
+    if (b && b.enabled && b.hasImage) {
+      const m = await getDoc(doc(db, 'siteMedia', 'banner'));
+      if (m.exists()) window.tsedioApplyBanner(m.data().imageData);
+    }
+  } catch (e) {
+    console.warn('[PARMXIO] Could not load content from Firebase — built-in content is shown.', e);
+  }
+})();
+</script>
+
+</body>
+</html>
